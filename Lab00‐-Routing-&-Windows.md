@@ -6,13 +6,38 @@ x <br></br>
 ***
 **Resources used:**
 * x
-* SYS Labs: https://docs.google.com/document/d/1fGtUcwb7131nRH1fk4nGSGXXOA4GkZb4n1snCJmlGeU/edit#heading=h.23gysb7e448l <br></br>
+* SYS255 Labs: https://docs.google.com/document/d/1fGtUcwb7131nRH1fk4nGSGXXOA4GkZb4n1snCJmlGeU/edit#heading=h.23gysb7e448l <br></br>
 ***
 **IP Assignments:**
-* x
+* WAN IP (synonymous with fw interface 1/em0): 10.0.17.117/24
+* LAN IP (synonymous with fw interface 2/em1): 10.0.5.2/24
+* Upstream Gateway: 10.0.17.2/24
+* wks02-rune IP: 10.0.5.150/24 (or as assigned by DHCP)
+* wks02/ad02/dhcp02/fs01/web01 default gateway: 10.0.5.2/24
+* wks02/dhcp02/fs01/web01 dns: 10.0.5.6
+* ad02-rune ip: 10.0.5.6/24
+* dhcp02-rune ip: 10.0.5.4/24
+* fs01-rune ip: 10.0.5.8/24
+* blog01-rune ip: 10.0.5.22/24
 ***
 **Accounts:**
 * x
+***
+**FW Networking & Requirements:**
+* Add a new Network adapter
+* * Net adapter 1: Connected to the WAN
+* * Net adapter 2: Connected to the LAN
+* ![{3B51BB6E-3D1D-486C-8C58-8C2773679AFA}](https://github.com/user-attachments/assets/6dc698bb-6214-4b4d-a655-aee367148921)
+***
+**WKS01 Networking & Requirements:**
+* Change net adapter to LAN
+* Change Hostname:
+* * ![{3084C384-A2C3-4720-A842-FB00AED00B4C}](https://github.com/user-attachments/assets/e38b36c9-fd46-48e3-aefb-0e0efa4e60d6)
+* Make a local admin acc:
+* * ![{76A7C8AC-17B0-444F-ABD0-CAA7C950FD05}](https://github.com/user-attachments/assets/ad510637-af4b-4ba1-a68a-e904dea7fbfd)
+* Configure IP:
+* * Network & Internet Settings (Lower Right Corner)
+* * Ethernet > Change Adapter options > IPv4 > Properties > Use the Following IP Address
 ***
 **Troubleshooting**
 * x
