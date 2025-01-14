@@ -12,7 +12,7 @@ x <br></br>
 * WAN IP (synonymous with fw interface 1/em0): 10.0.17.117/24
 * LAN IP (synonymous with fw interface 2/em1): 10.0.5.2/24
 * Upstream Gateway: 10.0.17.2/24
-* wks02-rune IP: 10.0.5.150/24 (or as assigned by DHCP)
+* wks01-rune IP: 10.0.5.100/24
 * wks02/ad02/dhcp02/fs01/web01 default gateway: 10.0.5.2/24
 * wks02/dhcp02/fs01/web01 dns: 10.0.5.6
 * ad02-rune ip: 10.0.5.6/24
@@ -38,6 +38,12 @@ x <br></br>
 * Configure IP:
 * * Network & Internet Settings (Lower Right Corner)
 * * Ethernet > Change Adapter options > IPv4 > Properties > Use the Following IP Address
+***
+**pFsense:**
+* Access pfsense using wks01 (networked) and going to https://10.0.5.2
+* Settings?
+* * ![{790ABADB-C257-4733-92B0-A0927A96EC41}](https://github.com/user-attachments/assets/739f73b5-bd7e-40fb-a875-b393b0793b44)
+
 ***
 **Troubleshooting**
 * x
