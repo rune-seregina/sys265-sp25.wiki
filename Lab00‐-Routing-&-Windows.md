@@ -14,14 +14,13 @@ x <br></br>
 * Upstream Gateway: 10.0.17.2/24
 * wks01-rune IP: 10.0.5.100/24
 * wks02/ad02/dhcp02/fs01/web01 default gateway: 10.0.5.2/24
-* wks02/dhcp02/fs01/web01 dns: 10.0.5.6
-* ad02-rune ip: 10.0.5.6/24
+* ad01-rune ip: 10.0.5.5/24
 * dhcp02-rune ip: 10.0.5.4/24
 * fs01-rune ip: 10.0.5.8/24
 * blog01-rune ip: 10.0.5.22/24
 ***
 **Accounts:**
-* x
+* rune.seregina-loc: password A
 ***
 **FW Networking & Requirements:**
 * Add a new Network adapter
@@ -43,8 +42,15 @@ x <br></br>
 * Access pfsense using wks01 (networked) and going to https://10.0.5.2
 * Settings?
 * * ![{790ABADB-C257-4733-92B0-A0927A96EC41}](https://github.com/user-attachments/assets/739f73b5-bd7e-40fb-a875-b393b0793b44)
-
 ***
+**sconfig:**
+* Change network configuration: 8) network settings > 1) select available network adapters > 1) set adapter network address > set IP, netmask, default gateway. Select 2) Set DNS servers to add DNS
+* Change hostname: 2) Computer Name
+***
+**Installing AD on Server core**
+* Invoke PowerShell using...."powershell"
+* Install-WindowsFeature AD-Domain-Services -IncludeManagement Tools
+* Install-ADDSForest -DomainName rune.local
 **Troubleshooting**
 * x
 ***
