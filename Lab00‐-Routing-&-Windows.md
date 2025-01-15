@@ -52,7 +52,8 @@ x <br></br>
 * Install-WindowsFeature AD-Domain-Services -IncludeManagement Tools
 * Install-ADDSForest -DomainName rune.local
 **Troubleshooting**
-* x
+* When using sconfig, if IPv6 is disabled during the internal build process, sconfig will exit with an error code when trying to select a network adapter. The command to bypass this and enable IPv6 on all adapters is:
+* * Get-NetAdapterBinding | Enable-NetAdapterBinding -ComponentID ms_tcpip6
 ***
 **Reflection** <br></br>
-x
+This lab was a good review of previous labs' setup, architecture, tools, and commands. I feel more adequately prepared to tackle new topics after getting reacquainted with topics such as network configurations, AD, and DNS.
