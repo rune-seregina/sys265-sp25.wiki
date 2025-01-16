@@ -19,6 +19,7 @@ x <br></br>
 ***
 **Accounts:**
 * rune.seregina-loc: password A
+* RUNE\Administrator
 ***
 **FW Networking & Requirements:**
 * Add a new Network adapter
@@ -49,6 +50,16 @@ x <br></br>
 * Invoke PowerShell using...."powershell"
 * Install-WindowsFeature AD-Domain-Services -IncludeManagement Tools
 * Install-ADDSForest -DomainName rune.local
+***
+**Server Manager on mgmt01**
+* Add mgmt01 to domain
+* * Control Panel > System & Security > System > Change settings under Computer name, domain, and workgroup settings
+* * Change domain > rune.local
+* * Type in RUNE\Administrator credentials
+* * Restart computer
+* Open Server Manager
+* * Manage > Add servers > Type in CN (ad01-rune) > Select & Click Arrow > OK
+***
 **Troubleshooting**
 * When using sconfig, if IPv6 is disabled during the internal build process, sconfig will exit with an error code when trying to select a network adapter. Through research, I found a command to bypass this and enable IPv6 on all adapters is:
 * * Get-NetAdapterBinding | Enable-NetAdapterBinding -ComponentID ms_tcpip6
