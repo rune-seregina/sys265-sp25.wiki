@@ -108,13 +108,17 @@ s)
   * ![Screenshot 2025-01-16 143223](https://github.com/user-attachments/assets/9df91d8a-624f-48ad-81dc-12666e6fe63a)
 
 * Get-DnsServerResourceRecord -ZoneName rune.local -ComputerName ad01-rune -RRType A
-  * Retrieves all DNS server resource records in a given zone (domain). Information includes: HostName, RecordType, RecordClass, TimeToLive, Timestamp, and RecordData
-  * -ZoneName: specifies the zone (domain) to retrieve resource record from
+  * Retrieves all DNS server resource records in a given zone. Information includes: HostName, RecordType, RecordClass, TimeToLive, Timestamp, and RecordData
+  * -ZoneName: specifies the zone to retrieve resource record from. Since this is a forward lookup zone retrieval, the zone name is rune.local
   * -ComputerName: specifies a DNS server via CN
   * -RRType A: specifies type of resource record, in this case, A-records (IPv4 addresses)
   * ![Screenshot 2025-01-16 1432232](https://github.com/user-attachments/assets/17352d10-5ab5-431d-a106-e52972956247)
-* Get-DnsServerResourceRecord -ZoneName 5.0.10.in-addr-arpa -ComputerNae ad01-rune -RRType PTR
-  * x
+* Get-DnsServerResourceRecord -ZoneName 5.0.10.in-addr-arpa -ComputerName ad01-rune -RRType PTR
+  * Retrieves all DNS server resource records in a given zone.
+  * -ZoneName: specifies the zone to retrieve resource record from. Since this is a reverse lookup zone retrieval, the zone name is 5.0.10.in-addr-arpa
+  * -ComputerName: specifies a DNS server via CN
+  * -RRType PTR: specifies type of resource record, in this case, PTR records (hostnames)
+  * ![Screenshot 2025-01-16 144044](https://github.com/user-attachments/assets/08f9d0f6-4765-4be3-88e0-1efa45e2262d)
 * Test-NetConnection champlain.edu -TraceRoute -Hops 3
   * x
 ***
