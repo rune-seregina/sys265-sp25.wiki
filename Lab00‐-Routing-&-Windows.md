@@ -1,9 +1,17 @@
 **Objective** <br></br>
 In this lab, I set out to revisit the skills I learned from SYS255 to recreate a similar environment as a foundation for future labs. This included setting up and networking a domain and 4 machines (fw01, wks01, ad01, and mgmt01). I practiced using a server core and the server manager application to manage AD and DNS. <br></br>
+***
 **3 Concepts I want to Know More About**
 * 1: PowerShell Cmdlets
+* * https://learn.microsoft.com/en-us/training/paths/maintain-system-administration-tasks-windows-powershell/
+* * Many uses in System Administration
 * 2: Server Core Uses
+* * Used to create high availability clusters, manage servers remotely, and improve performance. 
+* * https://learn.microsoft.com/en-us/previous-versions/windows/desktop/legacy/ee391628(v=vs.85)
 * 3: More networking tools like pfSense or sconfig
+* * pfSense alternatives: OPNsense, IPFire, ClearOS VyOS
+* * sconfig alternatives: Kaseye VSA, SolarWinds NPM, Automox
+* * Network configuration tools: https://www.bleepingcomputer.com/sysadmin/guides/best-network-config-tools/
 ***
 **Resources used:**
 * Perplexity AI
