@@ -82,11 +82,30 @@ x <br></br>
 * * ping ad01-rune.rune.local
 * Control Panel > System & Security > System > Change settings under Computer name, domain, and workgroup settings
 ***
+**PowerShell AD&DNS Testing Cmdlets**
+* Get-ADComputer -Filter *
+* * x
+* Get-ADUser -filter 'Name -like "rune*"' -Properties MemberOf
+* * x
+* Get-DnsClientServerAddress
+* * 
+* Get-DnsServerResourceRecord -ZoneName rune.local -ComputerName ad01-rune -RRType A
+* * x
+* Get-DnsServerResourceRecord -ZoneName 5.0.10.in-addr-arpa -ComputerNae ad01-rune -RRType PTR
+* * x
+* Test-NetConnection champlain.edu -TraceRoute -Hops 3
+* * x
+***
 **Troubleshooting**
 * When using sconfig, if IPv6 is disabled during the internal build process, sconfig will exit with an error code when trying to select a network adapter. Through research, I found a command to bypass this and enable IPv6 on all adapters is:
 * * Get-NetAdapterBinding | Enable-NetAdapterBinding -ComponentID ms_tcpip6
-* However this still didn't work :(
-* So I reverted to manually assigning the IP address through the GUI
+* * However this still didn't work :(
+* * So I reverted to manually assigning the IP address through the GUI
+* I set wks01-rune's DNS to 8.8.8.8 before ad01 was set up. For some reason, when I went to change the DNS 10.0.5.5 to join wks01 to the domain, the updated DNS wouldn't take. I tried restarting the computer, powering on and off in vcenter, flushing the DNS cache, and manually changing the DNS in the command line.
+* * ipconfig /flushdns
+* * netsh interface ipv4 set dns name="Ethernet" static 10.0.5.5
+* * Not sure which fix worked, but eventually the DNS server changed correctly!
+
 ***
 **Reflection** <br></br>
 This lab was a good review of previous labs' setup, architecture, tools, and commands. I feel more adequately prepared to tackle new topics after getting reacquainted with topics such as network configurations, AD, and DNS.
