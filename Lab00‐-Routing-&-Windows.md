@@ -72,7 +72,15 @@ x <br></br>
 * * Manage > Add servers > Type in CN (ad01-rune) > Select & Click Arrow > OK
 * * Tools > DNS Manager > Run DNS Services on ad01-rune 
 * * * Reverse Lookup Zone > New Zone > 10.0.5 Network
-
+* * * Create A records: rune.local New Host (A or AAAA) > Name: fw01-rune > IP Address: 10.0.5.2
+* * Manually add PTR records:
+* * New Pointer (PTR) > Type hostname > Type IP Address
+***
+**Adding wks01-rune to the Domain**
+* What needs to be changed? Update DNS server from 8.8.8.8 to 10.0.5.5. Test connectivity and name resolution
+* * nslookup rune.local
+* * ping ad01-rune.rune.local
+* Control Panel > System & Security > System > Change settings under Computer name, domain, and workgroup settings
 ***
 **Troubleshooting**
 * When using sconfig, if IPv6 is disabled during the internal build process, sconfig will exit with an error code when trying to select a network adapter. Through research, I found a command to bypass this and enable IPv6 on all adapters is:
