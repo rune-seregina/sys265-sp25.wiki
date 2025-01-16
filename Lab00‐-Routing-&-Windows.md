@@ -3,15 +3,15 @@ In this lab, I set out to revisit the skills I learned from SYS255 to recreate a
 ***
 **3 Concepts I want to Know More About**
 * 1: PowerShell Cmdlets
-* * https://learn.microsoft.com/en-us/training/paths/maintain-system-administration-tasks-windows-powershell/
+  * https://learn.microsoft.com/en-us/training/paths/maintain-system-administration-tasks-windows-powershell/
 * * Many uses in System Administration
 * 2: Server Core Uses
-* * Used to create high availability clusters, manage servers remotely, and improve performance. 
+  *  Used to create high availability clusters, manage servers remotely, and improve performance. 
 * * https://learn.microsoft.com/en-us/previous-versions/windows/desktop/legacy/ee391628(v=vs.85)
 * 3: More networking tools like pfSense or sconfig
-* * pfSense alternatives: OPNsense, IPFire, ClearOS VyOS
-* * sconfig alternatives: Kaseye VSA, SolarWinds NPM, Automox
-* * Network configuration tools: https://www.bleepingcomputer.com/sysadmin/guides/best-network-config-tools/
+  * pfSense alternatives: OPNsense, IPFire, ClearOS VyOS
+  * sconfig alternatives: Kaseye VSA, SolarWinds NPM, Automox
+  * Network configuration tools: https://www.bleepingcomputer.com/sysadmin/guides/best-network-config-tools/
 ***
 **Resources used:**
 * Perplexity AI
@@ -34,24 +34,24 @@ In this lab, I set out to revisit the skills I learned from SYS255 to recreate a
 ***
 **FW Networking & Requirements:**
 * Add a new Network adapter
-* * Net adapter 1: Connected to the WAN
-* * Net adapter 2: Connected to the LAN
+  * Net adapter 1: Connected to the WAN
+  * Net adapter 2: Connected to the LAN
 * ![{3B51BB6E-3D1D-486C-8C58-8C2773679AFA}](https://github.com/user-attachments/assets/6dc698bb-6214-4b4d-a655-aee367148921)
 ***
 **WKS01 Networking & Requirements:**
 * Change net adapter to LAN
 * Change Hostname:
-* * ![{3084C384-A2C3-4720-A842-FB00AED00B4C}](https://github.com/user-attachments/assets/e38b36c9-fd46-48e3-aefb-0e0efa4e60d6)
+  * ![{3084C384-A2C3-4720-A842-FB00AED00B4C}](https://github.com/user-attachments/assets/e38b36c9-fd46-48e3-aefb-0e0efa4e60d6)
 * Make a local admin acc:
-* * ![{76A7C8AC-17B0-444F-ABD0-CAA7C950FD05}](https://github.com/user-attachments/assets/ad510637-af4b-4ba1-a68a-e904dea7fbfd)
+  * ![{76A7C8AC-17B0-444F-ABD0-CAA7C950FD05}](https://github.com/user-attachments/assets/ad510637-af4b-4ba1-a68a-e904dea7fbfd)
 * Configure IP:
-* * Network & Internet Settings (Lower Right Corner)
-* * Ethernet > Change Adapter options > IPv4 > Properties > Use the Following IP Address
+  * Network & Internet Settings (Lower Right Corner)
+  * Ethernet > Change Adapter options > IPv4 > Properties > Use the Following IP Address
 ***
 **pFsense:**
 * Access pfsense using wks01 (networked) and going to https://10.0.5.2
 * Settings?
-* * ![{790ABADB-C257-4733-92B0-A0927A96EC41}](https://github.com/user-attachments/assets/739f73b5-bd7e-40fb-a875-b393b0793b44)
+  * ![{790ABADB-C257-4733-92B0-A0927A96EC41}](https://github.com/user-attachments/assets/739f73b5-bd7e-40fb-a875-b393b0793b44)
 ***
 **sconfig:**
 * Change network configuration: 8) network settings > 1) select available network adapters > 1) set adapter network address > set IP, netmask, default gateway. Select 2) Set DNS servers to add DNS
@@ -64,56 +64,56 @@ In this lab, I set out to revisit the skills I learned from SYS255 to recreate a
 ***
 **Server Manager on mgmt01**
 * Add mgmt01 to domain
-* * Control Panel > System & Security > System > Change settings under Computer name, domain, and workgroup settings
-* * Change domain > rune.local
-* * Type in RUNE\Administrator credentials
-* * Restart computer
+  * Control Panel > System & Security > System > Change settings under Computer name, domain, and workgroup settings
+  * Change domain > rune.local
+  * Type in RUNE\Administrator credentials
+  * Restart computer
 * Server Manager
-* * Manage > Add Roles and Features
-* * Select
-* * *![Screenshot 2025-01-16 121855](https://github.com/user-attachments/assets/d8cdeea0-f762-4c98-8216-bde46382a609)
+  * Manage > Add Roles and Features
+  * Select
+    * ![Screenshot 2025-01-16 121855](https://github.com/user-attachments/assets/d8cdeea0-f762-4c98-8216-bde46382a609)
 * Add Domain Users
-* * Tools > Active Directory Users and Computers (ensure you are logged in as domain admin)
-* * rune.local > Users > New > User
-* * * rune.seregina1 (domain named user)
-* * * rune.seregina-adm (domain named admin)
+  * Tools > Active Directory Users and Computers (ensure you are logged in as domain admin)
+  * rune.local > Users > New > User
+  * * rune.seregina1 (domain named user)
+  * * rune.seregina-adm (domain named admin)
 * DNS
-* * Manage > Add servers > Type in CN (ad01-rune) > Select & Click Arrow > OK
-* * Tools > DNS Manager > Run DNS Services on ad01-rune 
-* * * Reverse Lookup Zone > New Zone > 10.0.5 Network
-* * * Create A records: rune.local New Host (A or AAAA) > Name: fw01-rune > IP Address: 10.0.5.2
-* * Manually add PTR records:
-* * New Pointer (PTR) > Type hostname > Type IP Address
+  * Manage > Add servers > Type in CN (ad01-rune) > Select & Click Arrow > OK
+  * Tools > DNS Manager > Run DNS Services on ad01-rune 
+     * Reverse Lookup Zone > New Zone > 10.0.5 Network
+    * Create A records: rune.local New Host (A or AAAA) > Name: fw01-rune > IP Address: 10.0.5.2
+  * Manually add PTR records:
+  * New Pointer (PTR) > Type hostname > Type IP Address
 ***
 **Adding wks01-rune to the Domain**
 * What needs to be changed? Update DNS server from 8.8.8.8 to 10.0.5.5. Test connectivity and name resolution
-* * nslookup rune.local
-* * ping ad01-rune.rune.local
+  * nslookup rune.local
+  * ping ad01-rune.rune.local
 * Control Panel > System & Security > System > Change settings under Computer name, domain, and workgroup settings
 ***
 **PowerShell AD&DNS Testing Cmdlets**
 * Get-ADComputer -Filter *
-* * x
+  * x
 * Get-ADUser -filter 'Name -like "rune*"' -Properties MemberOf
-* * x
+  * x
 * Get-DnsClientServerAddress
-* * 
+  * x 
 * Get-DnsServerResourceRecord -ZoneName rune.local -ComputerName ad01-rune -RRType A
-* * x
+  * x
 * Get-DnsServerResourceRecord -ZoneName 5.0.10.in-addr-arpa -ComputerNae ad01-rune -RRType PTR
-* * x
+  * x
 * Test-NetConnection champlain.edu -TraceRoute -Hops 3
-* * x
+  * x
 ***
 **Troubleshooting**
 * When using sconfig, if IPv6 is disabled during the internal build process, sconfig will exit with an error code when trying to select a network adapter. Through research, I found a command to bypass this and enable IPv6 on all adapters is:
-* * Get-NetAdapterBinding | Enable-NetAdapterBinding -ComponentID ms_tcpip6
-* * However this still didn't work :(
-* * So I reverted to manually assigning the IP address through the GUI
+  * Get-NetAdapterBinding | Enable-NetAdapterBinding -ComponentID ms_tcpip6
+  * However this still didn't work :(
+  * So I reverted to manually assigning the IP address through the GUI
 * I set wks01-rune's DNS to 8.8.8.8 before ad01 was set up. For some reason, when I went to change the DNS 10.0.5.5 to join wks01 to the domain, the updated DNS wouldn't take. I tried restarting the computer, powering on and off in vcenter, flushing the DNS cache, and manually changing the DNS in the command line.
-* * ipconfig /flushdns
-* * netsh interface ipv4 set dns name="Ethernet" static 10.0.5.5
-* * Not sure which fix worked, but eventually the DNS server changed correctly!
+  * ipconfig /flushdns
+  * netsh interface ipv4 set dns name="Ethernet" static 10.0.5.5
+  * Not sure which fix worked, but eventually the DNS server changed correctly!
 ***
 **Reflection** <br></br>
 This lab was a good review of previous labs' setup, architecture, tools, and commands. I feel more adequately prepared to tackle new topics after getting reacquainted with topics such as network configurations, AD, and DNS.
