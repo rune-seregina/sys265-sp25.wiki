@@ -5,7 +5,7 @@ x <br></br>
 * x
 ***
 **Resources used:**
-* x
+* Perplexity AI
 * SYS255 Labs: https://docs.google.com/document/d/1fGtUcwb7131nRH1fk4nGSGXXOA4GkZb4n1snCJmlGeU/edit#heading=h.23gysb7e448l <br></br>
 ***
 **IP Assignments:**
@@ -20,7 +20,7 @@ x <br></br>
 **Accounts:**
 * rune.seregina-loc: password A (local admin. wks01)
 * RUNE\Administrator: password A (domain admin)
-* rune.seregina1: password A (domain named user)
+* rune.seregina & rune.seregina1: password A (domain named users)
 * rune.seregina: password A (domain named admin)
 ***
 **FW Networking & Requirements:**
