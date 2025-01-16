@@ -16,6 +16,7 @@ In this lab, I set out to revisit the skills I learned from SYS255 to recreate a
 **Resources used:**
 * Perplexity AI
 * SYS255 Labs: https://docs.google.com/document/d/1fGtUcwb7131nRH1fk4nGSGXXOA4GkZb4n1snCJmlGeU/edit#heading=h.23gysb7e448l <br></br>
+* MicroSoft Active Directory Guide: https://learn.microsoft.com/en-us/powershell/module/activedirectory/?view=windowsserver2025-ps
 ***
 **IP Assignments:**
 * WAN IP (synonymous with fw interface 1/em0): 10.0.17.117/24
