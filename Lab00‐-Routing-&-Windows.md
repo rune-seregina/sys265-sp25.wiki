@@ -100,8 +100,13 @@ In this lab, I set out to revisit the skills I learned from SYS255 to recreate a
 * Get-ADUser -Filter 'Name -like "rune*"' -Properties MemberOf
   * Retrieves information about user objects within an Active Directory domain
   * -Filter sets a filter (query string) for which users to retrieve, in this case where the "Name" is "-like" "rune*", which means the name should start with rune but have any ("*") characters after the string "rune"
+  * -Properties sets which properties of the user should be displayed in the output, in this case, which groups the user is a member of (e.g. Administrator
+  * ![Screenshot 2025-01-16 143013](https://github.com/user-attachments/assets/eba9ae78-cb9c-414c-8f68-6528af810ac3)
+s)
 * Get-DnsClientServerAddress
-  * x 
+  * Retrieves information about DNS server(s) IP addresses associated with the computer interfaces
+  * ![Screenshot 2025-01-16 143223](https://github.com/user-attachments/assets/9df91d8a-624f-48ad-81dc-12666e6fe63a)
+
 * Get-DnsServerResourceRecord -ZoneName rune.local -ComputerName ad01-rune -RRType A
   * x
 * Get-DnsServerResourceRecord -ZoneName 5.0.10.in-addr-arpa -ComputerNae ad01-rune -RRType PTR
