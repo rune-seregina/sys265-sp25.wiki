@@ -18,8 +18,10 @@ x <br></br>
 * mgmt01-rune ip: 10.0.5.10/24
 ***
 **Accounts:**
-* rune.seregina-loc: password A
-* RUNE\Administrator
+* rune.seregina-loc: password A (local admin. wks01)
+* RUNE\Administrator: password A (domain admin)
+* rune.seregina1: password A (domain named user)
+* rune.seregina: password A (domain named admin)
 ***
 **FW Networking & Requirements:**
 * Add a new Network adapter
@@ -57,8 +59,20 @@ x <br></br>
 * * Change domain > rune.local
 * * Type in RUNE\Administrator credentials
 * * Restart computer
-* Open Server Manager
+* Server Manager
+* * Manage > Add Roles and Features
+* * Select
+* * *![Screenshot 2025-01-16 121855](https://github.com/user-attachments/assets/d8cdeea0-f762-4c98-8216-bde46382a609)
+* Add Domain Users
+* * Tools > Active Directory Users and Computers (ensure you are logged in as domain admin)
+* * rune.local > Users > New > User
+* * * rune.seregina1 (domain named user)
+* * * rune.seregina-adm (domain named admin)
+* DNS
 * * Manage > Add servers > Type in CN (ad01-rune) > Select & Click Arrow > OK
+* * Tools > DNS Manager > Run DNS Services on ad01-rune 
+* * * Reverse Lookup Zone > New Zone > 10.0.5 Network
+
 ***
 **Troubleshooting**
 * When using sconfig, if IPv6 is disabled during the internal build process, sconfig will exit with an error code when trying to select a network adapter. Through research, I found a command to bypass this and enable IPv6 on all adapters is:
