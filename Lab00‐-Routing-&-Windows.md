@@ -1,8 +1,9 @@
 **Objective** <br></br>
-x <br></br>
-
-**Vocab:**
-* x
+In this lab, I set out to revisit the skills I learned from SYS255 to recreate a similar environment as a foundation for future labs. This included setting up and networking a domain and 4 machines (fw01, wks01, ad01, and mgmt01). I practiced using a server core and the server manager application to manage AD and DNS. <br></br>
+**3 Concepts I want to Know More About**
+* 1: PowerShell Cmdlets
+* 2: Server Core Uses
+* 3: More networking tools like pfSense or sconfig
 ***
 **Resources used:**
 * Perplexity AI
@@ -105,7 +106,6 @@ x <br></br>
 * * ipconfig /flushdns
 * * netsh interface ipv4 set dns name="Ethernet" static 10.0.5.5
 * * Not sure which fix worked, but eventually the DNS server changed correctly!
-
 ***
 **Reflection** <br></br>
 This lab was a good review of previous labs' setup, architecture, tools, and commands. I feel more adequately prepared to tackle new topics after getting reacquainted with topics such as network configurations, AD, and DNS.
