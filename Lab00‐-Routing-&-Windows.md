@@ -120,7 +120,10 @@ s)
   * -RRType PTR: specifies type of resource record, in this case, PTR records (hostnames)
   * ![Screenshot 2025-01-16 144044](https://github.com/user-attachments/assets/08f9d0f6-4765-4be3-88e0-1efa45e2262d)
 * Test-NetConnection champlain.edu -TraceRoute -Hops 3
-  * x
+  * Displays diagnostic information about a connection, supports ping tests, TCP tests, route tracing
+  * -TraceRoute: traces route to remote host
+  * -Hops: specifies number of hops to traverse when using trace route command, in this case, 3 hops
+  * ![Screenshot 2025-01-16 143323](https://github.com/user-attachments/assets/7208ed3e-9e22-49c2-8dd2-4ef2f978e139)
 ***
 **Troubleshooting**
 * When using sconfig, if IPv6 is disabled during the internal build process, sconfig will exit with an error code when trying to select a network adapter. Through research, I found a command to bypass this and enable IPv6 on all adapters is:
