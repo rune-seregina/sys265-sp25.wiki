@@ -14,7 +14,7 @@ x <br></br>
 * Upstream Gateway: 10.0.17.2/24
 * wks01-rune IP: 10.0.5.100/24
 * wks02/ad02/dhcp02/fs01/web01 default gateway: 10.0.5.2/24
-* ad01-rune ip: 10.0.5.5/24
+* mgmt01-rune ip: 10.0.5.10
 * dhcp02-rune ip: 10.0.5.4/24
 * fs01-rune ip: 10.0.5.8/24
 * blog01-rune ip: 10.0.5.22/24
@@ -52,8 +52,10 @@ x <br></br>
 * Install-WindowsFeature AD-Domain-Services -IncludeManagement Tools
 * Install-ADDSForest -DomainName rune.local
 **Troubleshooting**
-* When using sconfig, if IPv6 is disabled during the internal build process, sconfig will exit with an error code when trying to select a network adapter. The command to bypass this and enable IPv6 on all adapters is:
+* When using sconfig, if IPv6 is disabled during the internal build process, sconfig will exit with an error code when trying to select a network adapter. Through research, I found a command to bypass this and enable IPv6 on all adapters is:
 * * Get-NetAdapterBinding | Enable-NetAdapterBinding -ComponentID ms_tcpip6
+* However this still didn't work :(
+* So I reverted to manually assigning the IP address through the GUI
 ***
 **Reflection** <br></br>
 This lab was a good review of previous labs' setup, architecture, tools, and commands. I feel more adequately prepared to tackle new topics after getting reacquainted with topics such as network configurations, AD, and DNS.
