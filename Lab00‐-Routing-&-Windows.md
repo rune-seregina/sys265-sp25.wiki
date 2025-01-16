@@ -93,7 +93,8 @@ In this lab, I set out to revisit the skills I learned from SYS255 to recreate a
 ***
 **PowerShell AD&DNS Testing Cmdlets**
 * Get-ADComputer -Filter *
-  * x
+  * Retrieves information about a computer or multiple computers
+  * -Filter sets a filter for which computers to retrieve, in this case "*" means all (regex!)
 * Get-ADUser -filter 'Name -like "rune*"' -Properties MemberOf
   * x
 * Get-DnsClientServerAddress
