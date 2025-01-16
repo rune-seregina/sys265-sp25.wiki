@@ -13,11 +13,9 @@ x <br></br>
 * LAN IP (synonymous with fw interface 2/em1): 10.0.5.2/24
 * Upstream Gateway: 10.0.17.2/24
 * wks01-rune IP: 10.0.5.100/24
-* wks02/ad02/dhcp02/fs01/web01 default gateway: 10.0.5.2/24
-* mgmt01-rune ip: 10.0.5.10
-* dhcp02-rune ip: 10.0.5.4/24
-* fs01-rune ip: 10.0.5.8/24
-* blog01-rune ip: 10.0.5.22/24
+* wks01/ad01/mgmt01 default gateway: 10.0.5.2/24
+* ad01-rune ip: 10.0.5.5/24
+* mgmt01-rune ip: 10.0.5.10/24
 ***
 **Accounts:**
 * rune.seregina-loc: password A
