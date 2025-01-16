@@ -96,8 +96,10 @@ In this lab, I set out to revisit the skills I learned from SYS255 to recreate a
 * Get-ADComputer -Filter *
   * Retrieves information about a computer or multiple computers within an Active Directory domain
   * -Filter sets a filter (query string) for which computers to retrieve, in this case "*" means all (regex!)
-* Get-ADUser -filter 'Name -like "rune*"' -Properties MemberOf
-  * x
+  * ![Screenshot 2025-01-16 142914](https://github.com/user-attachments/assets/9a01e895-14ab-457c-a906-18c91c5bdf40)
+* Get-ADUser -Filter 'Name -like "rune*"' -Properties MemberOf
+  * Retrieves information about user objects within an Active Directory domain
+  * -Filter sets a filter (query string) for which users to retrieve, in this case where the "Name" is "-like" "rune*", which means the name should start with rune but have any ("*") characters after the string "rune"
 * Get-DnsClientServerAddress
   * x 
 * Get-DnsServerResourceRecord -ZoneName rune.local -ComputerName ad01-rune -RRType A
