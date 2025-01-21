@@ -48,6 +48,7 @@ x <br></br>
   * Change PermitRootLogin from yes to no
   * Restart sshd
     * systemctl restart sshd
+  * SSH from mgmt01 using "ssh rune@nmon01-rune
 ***
 **Troubleshooting**
 * x
