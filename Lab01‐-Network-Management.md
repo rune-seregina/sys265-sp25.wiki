@@ -18,12 +18,14 @@ x <br></br>
 * ad01-rune ip: 10.0.5.5/24
 * mgmt01-rune ip: 10.0.5.10/24
 * web01-rune ip: 10.0.5.200/24
+* nmon01-rune ip: 10.0.5.11
 ***
 **Accounts:**
 * rune.seregina-loc: password A (local admin. wks01)
 * RUNE\Administrator: password A (domain admin)
 * rune.seregina & rune.seregina1: password A (domain named users)
 * rune.seregina: password A (domain named admin)
+* rune: password A (nmon01 sudo user)
 ***
 **Enabling SNMP on pFsense**
 * Navigate to pfSense via web interface (wks01: http://10.0.5.2)
@@ -31,7 +33,21 @@ x <br></br>
   * ![image](https://github.com/user-attachments/assets/5fcd4725-9576-4b5f-868c-07758aa3ef6c)
 * Fill out Daemon
   * ![image](https://github.com/user-attachments/assets/b40b4cfc-bacb-4686-97ec-fda365b653c4)
-
+***
+**nmtui: wks01/nmon01**
+* ![image](https://github.com/user-attachments/assets/389db823-b291-4bb3-ae3a-a122f2b1da5e)
+***
+**nmon01 - named sudo user and disabling root SSH**
+* Named user
+  * useradd rune
+  * passwd rune
+  * usermod -aG wheel rune
+* Disabling Root SSH
+  * Config is in the /etc/ssh/sshd_config file
+    * vi /etc/ssh/sshd_config
+  * Change PermitRootLogin from yes to no
+  * Restart sshd
+    * systemctl restart sshd
 ***
 **Troubleshooting**
 * x
