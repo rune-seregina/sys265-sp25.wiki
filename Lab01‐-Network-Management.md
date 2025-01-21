@@ -24,7 +24,11 @@ x <br></br>
 * rune.seregina & rune.seregina1: password A (domain named users)
 * rune.seregina: password A (domain named admin)
 ***
-x
+**Enabling SNMP on pFsense**
+* Navigate to pfSense via web interface (wks01: http://10.0.5.2)
+* Service > SNMP
+  * ![image](https://github.com/user-attachments/assets/5fcd4725-9576-4b5f-868c-07758aa3ef6c)
+
 ***
 **Troubleshooting**
 * x
