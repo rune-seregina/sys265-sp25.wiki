@@ -17,6 +17,7 @@ x <br></br>
 * wks01/ad01/mgmt01 default gateway: 10.0.5.2/24
 * ad01-rune ip: 10.0.5.5/24
 * mgmt01-rune ip: 10.0.5.10/24
+* web01-rune ip: 10.0.5.200/24
 ***
 **Accounts:**
 * rune.seregina-loc: password A (local admin. wks01)
@@ -28,6 +29,8 @@ x <br></br>
 * Navigate to pfSense via web interface (wks01: http://10.0.5.2)
 * Service > SNMP
   * ![image](https://github.com/user-attachments/assets/5fcd4725-9576-4b5f-868c-07758aa3ef6c)
+* Fill out Daemon
+  * ![image](https://github.com/user-attachments/assets/b40b4cfc-bacb-4686-97ec-fda365b653c4)
 
 ***
 **Troubleshooting**
