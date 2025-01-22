@@ -68,6 +68,7 @@ x <br></br>
 * start, enable, & status
 * sudo systemctl enable snmpd.service && sudo systemctl start snmpd.service && sudo systemctl status snmpd.service
 * sudo firewall-cmd --permanent --add-port=161/udp OR sudo firewall-cmd --permanent --add-service=snmp
+  * sudo firewall-cmd --reload
 ***
 **Troubleshooting**
 * x
