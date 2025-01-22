@@ -32,7 +32,7 @@ In this lab, I set out to revisit the skills I learned from SYS255 to recreate a
 * rune.seregina-loc: password A (local admin. wks01)
 * RUNE\Administrator: password A (domain admin)
 * rune.seregina & rune.seregina1: password A (domain named users)
-* rune.seregina: password A (domain named admin)
+* rune.seregina-adm: password A (domain named admin)
 ***
 **FW Networking & Requirements:**
 * Add a new Network adapter
