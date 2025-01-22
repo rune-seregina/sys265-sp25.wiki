@@ -25,7 +25,8 @@ x <br></br>
 * RUNE\Administrator: password A (domain admin)
 * rune.seregina & rune.seregina1: password A (domain named users)
 * rune.seregina: password A (domain named admin)
-* rune: password A (nmon01 sudo user)
+* rune@nmon01: password A (nmon01 sudo user)
+* rune@web01: password A (web01 sudo user)
 ***
 **Enabling SNMP on pFsense**
 * Navigate to pfSense via web interface (wks01: http://10.0.5.2)
