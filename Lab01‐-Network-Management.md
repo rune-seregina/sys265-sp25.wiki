@@ -65,6 +65,8 @@ x <br></br>
   * verify: wc -c input.txt
   * new config:
   * ![image](https://github.com/user-attachments/assets/cfab7cd9-307c-4fbd-9fee-7cce75b3fc01)
+* start, enable, & status
+* sudo systemctl enable snmpd.service && sudo systemctl start snmpd.service && sudo systemctl status snmpd.service
 ***
 **Troubleshooting**
 * x
