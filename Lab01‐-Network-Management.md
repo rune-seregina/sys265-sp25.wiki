@@ -37,7 +37,7 @@ x <br></br>
 **nmtui: wks01/nmon01**
 * ![image](https://github.com/user-attachments/assets/389db823-b291-4bb3-ae3a-a122f2b1da5e)
 ***
-**nmon01 - named sudo user and disabling root SSH**
+**nmon01 & web01 - named sudo user and disabling root SSH**
 * Named user
   * useradd rune
   * passwd rune
@@ -48,7 +48,16 @@ x <br></br>
   * Change PermitRootLogin from yes to no
   * Restart sshd
     * systemctl restart sshd
-  * SSH from mgmt01 using "ssh rune@nmon01-rune
+  * SSH from mgmt01 using "ssh rune@nmon01-rune" or "ssh rune@web01-rune"
+***
+**Installing & Testing SNMP Client on nmon01**
+* sudo yum install net-snmp-utils
+* snmpwalk -Os -c SYS265 -v2c fw01-rune system
+***
+**Install SNMPD on web01**
+* ssh yum install net-snmp-utils net-snmp
+* backup default conf file
+* sudo cp /etc/snmp/snmpd.conf /etc/snmp/snmpd2.conf
 ***
 **Troubleshooting**
 * x
