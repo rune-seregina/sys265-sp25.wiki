@@ -58,6 +58,12 @@ x <br></br>
 * ssh yum install net-snmp-utils net-snmp
 * backup default conf file
 * sudo cp /etc/snmp/snmpd.conf /etc/snmp/snmpd2.conf
+* config file
+  * clear default config file
+  * cp /dev/null /etc/snmp/snmpd.conf
+  * verify: wc -c input.txt
+  * new config:
+  * ![image](https://github.com/user-attachments/assets/cfab7cd9-307c-4fbd-9fee-7cce75b3fc01)
 ***
 **Troubleshooting**
 * x
