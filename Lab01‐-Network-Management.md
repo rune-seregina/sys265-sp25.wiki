@@ -24,7 +24,7 @@ x <br></br>
 * rune.seregina-loc: password A (local admin. wks01)
 * RUNE\Administrator: password A (domain admin)
 * rune.seregina & rune.seregina1: password A (domain named users)
-* rune.seregina: password A (domain named admin)
+* rune.seregina-adm: password A (domain named admin)
 * rune@nmon01: password A (nmon01 sudo user)
 * rune@web01: password A (web01 sudo user)
 ***
