@@ -122,8 +122,12 @@ In this lab, I configured SNMP Services on 3 of my machines: fw01, web01, and ad
   * ![image](https://github.com/user-attachments/assets/45ca41ed-bef6-4b4b-87b7-4f048bd63c2a)
 ***
 **tcpdump**
+* ssh rune@web01-rune
 * sudo yum install tcpdump
 * sudo tcpdump -i ens192 port 161 -c10 -AAA
+* on second PowerShell window...
+  * ssh rune@nmon01-rune
+  * snmpwalk -Os -c SYS265 -v2c web01-rune system
 * ![image](https://github.com/user-attachments/assets/ed8ee56d-c1dd-40ee-b5f5-6809c4ed5921)
 ***
 **Troubleshooting**
