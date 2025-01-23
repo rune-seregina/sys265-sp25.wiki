@@ -98,7 +98,16 @@ x <br></br>
 * I changed the hosts to accept SNMP packets from to nmon01-rune
 * Restart SNMP Service
   * ![image](https://github.com/user-attachments/assets/b08f2489-8e02-41ec-85f2-0c9de2b4dba5)
-
+***
+**Querying ad01 from nmon01**
+* ssh rune@nmon01-rune 
+* Find out how much SNMP information is available
+* snmpwalk -Os -c SYS265 -v2c ad01-rune | wc -l
+  * ![image](https://github.com/user-attachments/assets/2f9a926e-26de-499f-b554-66861cd60fa7)
+  * 12037 lines
+* SNMP system values
+  * snmpwalk -Os -c SYS265 -v2c ad01-rune system
+  * ![image](https://github.com/user-attachments/assets/45ca41ed-bef6-4b4b-87b7-4f048bd63c2a)
 ***
 **Troubleshooting**
 * Even though I was logged into the named domain administrator account on mgmt01, I got an error stating that I did not have adequate permissions to add SNMP features. I ran Server Manager as administrator and used the domain administrator credentials to bypass this error.
