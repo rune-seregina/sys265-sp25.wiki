@@ -53,7 +53,9 @@ x <br></br>
 ***
 **Installing & Testing SNMP Client on nmon01**
 * sudo yum install net-snmp-utils
-* snmpwalk -Os -c SYS265 -v2c fw01-rune system
+* test on firewall: snmpwalk -Os -c SYS265 -v2c fw01-rune system
+    * ![image](https://github.com/user-attachments/assets/95e39198-be7a-462b-af90-4bfbc10f6a87)
+
 ***
 **Install SNMPD on web01**
 * ssh yum install net-snmp-utils net-snmp
@@ -69,7 +71,18 @@ x <br></br>
 * sudo systemctl enable snmpd.service && sudo systemctl start snmpd.service && sudo systemctl status snmpd.service
 * sudo firewall-cmd --permanent --add-port=161/udp OR sudo firewall-cmd --permanent --add-service=snmp
   * sudo firewall-cmd --reload
+* Test from nmon01: snmpwalk -Os -c SYS265 -v2c web01-rune system
+  * ![image](https://github.com/user-attachments/assets/97bdca18-906f-4ebf-b0e2-015b3a7ad691)
 ***
+**Installing SNMP Using Server Manager**
+* SNMP Services on AD01**
+  * On mgmt01 > Server Manager > All Servers > ad01 > Add Roles and Features > Find "SNMP Services" under Features > Install
+    * ![image](https://github.com/user-attachments/assets/71c71402-582e-4be4-abd6-7aa6db583144)
+* SNMP Tools-Remote Administration Feature of mgmt01**
+  * On mgmt01 > Server Manager > All Servers > mgmt01 > Add Roles and Features > Find "SNMP Services" under Features > Click yes to this popup 
+    * ![image](https://github.com/user-attachments/assets/7fba5769-e5cb-43dc-b30e-317df01e498c)
+
+*** 
 **Troubleshooting**
 * x
 ***
