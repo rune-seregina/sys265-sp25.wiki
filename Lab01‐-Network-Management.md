@@ -91,6 +91,10 @@ x <br></br>
     * Enter-PSSession ad01-rune
   * Set -NetFirewallRule -DisplayGroup "Remote Log Management" -Enabled True
 ***
+**SNMP Service Security Properties**
+* ![image](https://github.com/user-attachments/assets/e2c258ac-8f91-481e-86a3-3ed4ad6ab336)
+
+***
 **Troubleshooting**
 * Even though I was logged into the named domain administrator account on mgmt01, I got an error stating that I did not have adequate permissions to add SNMP features. I ran Server Manager as administrator and used the domain administrator credentials to bypass this error.
 ***
