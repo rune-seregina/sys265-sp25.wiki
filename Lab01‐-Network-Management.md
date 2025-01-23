@@ -7,6 +7,7 @@ In this lab, I configured SNMP Services on 3 of my machines: fw01, web01, and ad
 * tcpdump
 * Community String
 * ASCII Dump
+* Daemon
 ***
 **Resources used:**
 * Perplexity AI
