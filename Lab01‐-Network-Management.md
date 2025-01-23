@@ -2,7 +2,10 @@
 x <br></br>
 ***
 **Vocab**
-* x
+* SNMP
+* snmpwalk
+* tcpdump
+* Community String
 ***
 **Resources used:**
 * Perplexity AI
