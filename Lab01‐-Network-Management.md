@@ -69,7 +69,8 @@ In this lab, I configured SNMP Services on 3 of my machines: fw01, web01, and ad
       * "system" is an OID, stating that the object is a system
 ***
 **Install SNMPD on web01**
-* ssh yum install net-snmp-utils net-snmp
+* ssh rune@web01-rune
+* sudo yum install net-snmp-utils net-snmp
 * backup default conf file
 * sudo cp /etc/snmp/snmpd.conf /etc/snmp/snmpd2.conf
 * config file
