@@ -87,7 +87,7 @@ In this lab, I configured SNMP Services on 3 of my machines: fw01, web01, and ad
   * ![image](https://github.com/user-attachments/assets/97bdca18-906f-4ebf-b0e2-015b3a7ad691)
 ***
 **Installing SNMP Using Server Manager**
-* SNMP Services on AD01**
+* SNMP Services on AD01
   * On mgmt01 > Server Manager > All Servers > ad01 > Add Roles and Features > Find "SNMP Services" under Features > Install
     * ![image](https://github.com/user-attachments/assets/71c71402-582e-4be4-abd6-7aa6db583144)
 * SNMP Tools-Remote Administration Feature of mgmt01**
