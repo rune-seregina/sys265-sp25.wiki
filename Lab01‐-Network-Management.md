@@ -81,8 +81,16 @@ x <br></br>
 * SNMP Tools-Remote Administration Feature of mgmt01**
   * On mgmt01 > Server Manager > All Servers > mgmt01 > Add Roles and Features > Find "SNMP Services" under Features > Click yes to this popup 
     * ![image](https://github.com/user-attachments/assets/7fba5769-e5cb-43dc-b30e-317df01e498c)
-
+* SNMP tools can be found under Tools > Services > SNMP Service
+  * ![image](https://github.com/user-attachments/assets/8c88f8f6-be1f-4a82-b378-0305674b6c97)
 *** 
+**Remote Computer Management Error**
+* ![image](https://github.com/user-attachments/assets/ef136055-2b19-4d57-9102-a5bf461a3f8e)
+* Fix:
+  * Invoke remote PowerShell to ad01 from mgmt01 
+    * Enter-PSSession ad01-rune
+  * Set -NetFirewallRule -DisplayGroup "Remote Log Management" -Enabled True
+***
 **Troubleshooting**
 * Even though I was logged into the named domain administrator account on mgmt01, I got an error stating that I did not have adequate permissions to add SNMP features. I ran Server Manager as administrator and used the domain administrator credentials to bypass this error.
 ***
