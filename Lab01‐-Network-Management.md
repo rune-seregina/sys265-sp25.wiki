@@ -1,5 +1,5 @@
 **Objective** <br></br>
-x <br></br>
+In this lab, I configured SNMP Services on 3 of my machines: fw01, web01, and ad01. I also set up my networking monitoring machine, nmon01.  <br></br>
 ***
 **Vocab**
 * SNMP
@@ -59,7 +59,6 @@ x <br></br>
 * sudo yum install net-snmp-utils
 * test on firewall: snmpwalk -Os -c SYS265 -v2c fw01-rune system
     * ![image](https://github.com/user-attachments/assets/95e39198-be7a-462b-af90-4bfbc10f6a87)
-
 ***
 **Install SNMPD on web01**
 * ssh yum install net-snmp-utils net-snmp
@@ -124,4 +123,4 @@ x <br></br>
 * The tcpdump returned "command not found", so I realized that tcpdump was not present on my web01 server. To fix this, I installed tcpdump using "sudo yum install tcpdump" and reran the command.
 ***
 **Reflection** <br></br>
-x
+This lab was a lot of setup rather than experimental or hands-on learning about the installed services, but my outside research was very helpful to explain the use of the tools we will be working with. I'm interested to see the continuation of this lab by installing and using a network monitoring system.
