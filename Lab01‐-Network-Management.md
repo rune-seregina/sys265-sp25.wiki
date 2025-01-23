@@ -116,7 +116,6 @@ In this lab, I configured SNMP Services on 3 of my machines: fw01, web01, and ad
 * sudo yum install tcpdump
 * sudo tcpdump -i ens192 port 161 -c10 -AAA
 * ![image](https://github.com/user-attachments/assets/ed8ee56d-c1dd-40ee-b5f5-6809c4ed5921)
-
 ***
 **Troubleshooting**
 * Even though I was logged into the named domain administrator account on mgmt01, I got an error stating that I did not have adequate permissions to add SNMP features. I ran Server Manager as administrator and used the domain administrator credentials to bypass this error.
