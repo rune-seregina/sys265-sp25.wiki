@@ -5,12 +5,10 @@ In this lab, I configured SNMP Services on 3 of my machines: fw01, web01, and ad
 * SNMP: "Simple Network Management Protocol" industry standard management protocol designed for IP networks. Good for sharing information within a network. It uses UDP port 161/162 and is an application layer protocol that can monitor networks and detect faults. Its known to be easy to implement with minimal overhead, but does not scale well. https://www.geeksforgeeks.org/simple-network-management-protocol-snmp/
 * snmpwalk: an SNMP application that uses the snmp utility "GETNEXT" to collect SNMP related data from a network or device, usually used to test or troubleshoot network devices and SNMP communication. https://www.solarwinds.com/resources/it-glossary/snmp-walk
 * Community String: a sort of password or key used to authenticate communication in the SNMP protocol, and are an integral part of SNMP security. In this lab, we use a Read-Only community string which allow viewing of information about a device but does not grant the ability to make changes. In Linux, SNMP community strings are stored in /etc/snmp/snmpd.conf. https://blog.domotz.com/product-bytes/snmp-community-strings/
-* Daemon: a program that runs in the background of the OS (as opposed to being under user control) and provides system services. In Linux, Daemon process names are usually a service name + d (eg. "snmpd").
-* tcpdump
-* ASCII Dump
+* Daemon: a program that runs in the background of the OS (as opposed to being under user control) and provides system services. In Linux, Daemon process names are usually a service name + d (eg. "snmpd"). https://en.wikipedia.org/wiki/Daemon_(computing)
+* tcpdump: a Unix CLI tool that captures and prints content of network packets for analyzing network traffic https://en.wikipedia.org/wiki/Tcpdump
 ***
 **Resources used:**
-* Perplexity AI
 * SYS255 Labs: https://docs.google.com/document/d/1fGtUcwb7131nRH1fk4nGSGXXOA4GkZb4n1snCJmlGeU/edit#heading=h.23gysb7e448l <br></br>
 * SYS265 Labs: https://docs.google.com/document/d/1549pq-JNdN6JLoh6C89aoi4PEQvcrqgThyiJgsuOAIE/edit?usp=sharing
 ***
