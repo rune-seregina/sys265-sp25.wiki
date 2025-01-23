@@ -84,7 +84,7 @@ x <br></br>
 
 *** 
 **Troubleshooting**
-* x
+* Even though I was logged into the named domain administrator account on mgmt01, I got an error stating that I did not have adequate permissions to add SNMP features. I ran Server Manager as administrator and used the domain administrator credentials to bypass this error.
 ***
 **Reflection** <br></br>
 x
