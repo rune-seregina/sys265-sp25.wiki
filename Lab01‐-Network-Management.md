@@ -92,7 +92,12 @@ x <br></br>
   * Set -NetFirewallRule -DisplayGroup "Remote Log Management" -Enabled True
 ***
 **SNMP Service Security Properties**
-* ![image](https://github.com/user-attachments/assets/e2c258ac-8f91-481e-86a3-3ed4ad6ab336)
+* From ad01 > Computer Management > Services and Applications > Services > SNMP Service, I made the followign security adjustments:
+  * ![image](https://github.com/user-attachments/assets/e2c258ac-8f91-481e-86a3-3ed4ad6ab336)
+* I changed the Accepted community names to SYS265 with the rights READ ONLY
+* I changed the hosts to accept SNMP packets from to nmon01-rune
+* Restart SNMP Service
+  * ![image](https://github.com/user-attachments/assets/b08f2489-8e02-41ec-85f2-0c9de2b4dba5)
 
 ***
 **Troubleshooting**
