@@ -11,6 +11,7 @@ In this lab, I configured SNMP Services on 3 of my machines: fw01, web01, and ad
 **Resources used:**
 * SYS255 Labs: https://docs.google.com/document/d/1fGtUcwb7131nRH1fk4nGSGXXOA4GkZb4n1snCJmlGeU/edit#heading=h.23gysb7e448l <br></br>
 * SYS265 Labs: https://docs.google.com/document/d/1549pq-JNdN6JLoh6C89aoi4PEQvcrqgThyiJgsuOAIE/edit?usp=sharing
+* https://www.comparitech.com/net-admin/snmpwalk-examples-windows-linux/
 ***
 **IP Assignments:**
 * WAN IP (synonymous with fw interface 1/em0): 10.0.17.117/24
@@ -58,6 +59,14 @@ In this lab, I configured SNMP Services on 3 of my machines: fw01, web01, and ad
 * sudo yum install net-snmp-utils
 * test on firewall: snmpwalk -Os -c SYS265 -v2c fw01-rune system
     * ![image](https://github.com/user-attachments/assets/95e39198-be7a-462b-af90-4bfbc10f6a87)
+  * Command breakdown: 
+      * general syntax: snmpwalk -v[version] -c [community] [ip address] [OID] 
+      * snmpwalk:  uses SNMP GETNEXT requests to query a network entity for information
+      * -Os: shows last symbolic element of object ID of the SNMP variable being walked
+      * -c: (community), the SNMP community string (SYS265 in this case)
+      * -v2c: the SNMP version, in this case 2c
+      * "fw01-rune" serves as they IP address since DNS can resolve this to an IP address
+      * "system" is an OID, stating that the object is a system
 ***
 **Install SNMPD on web01**
 * ssh yum install net-snmp-utils net-snmp
