@@ -2,10 +2,10 @@
 In this lab, I configured SNMP Services on 3 of my machines: fw01, web01, and ad01. I also set up my networking monitoring machine, nmon01.  <br></br>
 ***
 **Vocab**
-* SNMP
-* snmpwalk
-* Community String
-* Daemon
+* SNMP: "Simple Network Management Protocol" industry standard management protocol designed for IP networks. Good for sharing information within a network. It uses UDP port 161/162 and is an application layer protocol that can monitor networks and detect faults. Its known to be easy to implement with minimal overhead, but does not scale well. https://www.geeksforgeeks.org/simple-network-management-protocol-snmp/
+* snmpwalk: an SNMP application that uses the snmp utility "GETNEXT" to collect SNMP related data from a network or device, usually used to test or troubleshoot network devices and SNMP communication. https://www.solarwinds.com/resources/it-glossary/snmp-walk
+* Community String: a sort of password or key used to authenticate communication in the SNMP protocol, and are an integral part of SNMP security. In this lab, we use a Read-Only community string which allow viewing of information about a device but does not grant the ability to make changes. In Linux, SNMP community strings are stored in /etc/snmp/snmpd.conf. https://blog.domotz.com/product-bytes/snmp-community-strings/
+* Daemon: a program that runs in the background of the OS (as opposed to being under user control) and provides system services. In Linux, Daemon process names are usually a service name + d (eg. "snmpd").
 * tcpdump
 * ASCII Dump
 ***
