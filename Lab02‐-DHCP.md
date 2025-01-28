@@ -63,6 +63,11 @@ x
   * No WINS Servers
   * Activate scope now and finish wizard
 ***
+**Configuring wks01**
+* Log in as named domain admin account (rune.seregina-adm)
+* Network Connections > Ethernet0 > Properties > IPv4 > Obtain IP address automatically
+  * ![image](https://github.com/user-attachments/assets/c5abb49f-e798-455a-a15e-a836963ef946)
+
 **Troubleshooting**
 * x
 ***
