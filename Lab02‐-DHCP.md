@@ -1,5 +1,5 @@
 **Objective** <br></br>
-x
+Configure ad01 to be a DHCP server and configure wks01 to receive DHCP services from ad01.
 ***
 **Vocab**
 * x
@@ -29,8 +29,9 @@ x
 * rune@web01: password A (web01 sudo user)
 ***
 **Adding DHCP Server on AD01**
-* Server Manager on mgmt01 > ad01 > Add Roles and Features > Server Roles > DHCP Server > Install DHCP Server
+* Server Manager on mgmt01 > ad01 > Add Roles and Features > Server Roles > DHCP Server > Features > DHCP Server Tools > Install 
   * ![image](https://github.com/user-attachments/assets/8bea6071-cb9b-4889-881a-7e12f3d83ed4)
+  * ![image](https://github.com/user-attachments/assets/8beaf6ad-52d4-4925-be3c-91ceb77f5a72)
 * Open DHCP Post-Install configuration wizard
   * ![image](https://github.com/user-attachments/assets/27d06eb3-cff9-41f5-8b4c-b07b76dd88b2)
   * Authorize using domain administrator
@@ -62,12 +63,15 @@ x
     * ![image](https://github.com/user-attachments/assets/7d3dfabf-803d-4e5d-8ef7-4519b52da401)
   * No WINS Servers
   * Activate scope now and finish wizard
+* On the Remote PowerShell session from mgmt01 to ad01, check to make sure the new scope applied
+ * Get-DhcpServerv4Scope -ComputerName "ad01-rune"
+  * ![image](https://github.com/user-attachments/assets/983c56cc-d1b8-46b7-88ff-d855af267757)
 ***
 **Configuring wks01**
 * Log in as named domain admin account (rune.seregina-adm)
 * Network Connections > Ethernet0 > Properties > IPv4 > Obtain IP address automatically
   * ![image](https://github.com/user-attachments/assets/c5abb49f-e798-455a-a15e-a836963ef946)
-
+***
 **Troubleshooting**
 * x
 ***
