@@ -8,6 +8,7 @@ Configure ad01 to be a DHCP server and configure wks01 to receive DHCP services 
 * SYS255 Labs: https://docs.google.com/document/d/1fGtUcwb7131nRH1fk4nGSGXXOA4GkZb4n1snCJmlGeU/edit#heading=h.23gysb7e448l <br></br>
 * SYS265 Labs: https://docs.google.com/document/d/1549pq-JNdN6JLoh6C89aoi4PEQvcrqgThyiJgsuOAIE/edit?usp=sharing
 * https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/quickstart-install-configure-dhcp-server?tabs=powershell
+* Perplexity AI
 ***
 **IP Assignments:**
 * WAN IP (synonymous with fw interface 1/em0): 10.0.17.117/24
