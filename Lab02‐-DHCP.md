@@ -7,6 +7,7 @@ x
 **Resources used:**
 * SYS255 Labs: https://docs.google.com/document/d/1fGtUcwb7131nRH1fk4nGSGXXOA4GkZb4n1snCJmlGeU/edit#heading=h.23gysb7e448l <br></br>
 * SYS265 Labs: https://docs.google.com/document/d/1549pq-JNdN6JLoh6C89aoi4PEQvcrqgThyiJgsuOAIE/edit?usp=sharing
+* https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/quickstart-install-configure-dhcp-server?tabs=powershell
 ***
 **IP Assignments:**
 * WAN IP (synonymous with fw interface 1/em0): 10.0.17.117/24
@@ -26,6 +27,41 @@ x
 * rune.seregina-adm: password A (domain named admin)
 * rune@nmon01: password A (nmon01 sudo user)
 * rune@web01: password A (web01 sudo user)
+***
+**Adding DHCP Server on AD01**
+* Server Manager on mgmt01 > ad01 > Add Roles and Features > Server Roles > DHCP Server > Install DHCP Server
+  * ![image](https://github.com/user-attachments/assets/8bea6071-cb9b-4889-881a-7e12f3d83ed4)
+* Open DHCP Post-Install configuration wizard
+  * ![image](https://github.com/user-attachments/assets/27d06eb3-cff9-41f5-8b4c-b07b76dd88b2)
+  * Authorize using domain administrator
+***
+**Installing DHCP Features on AD01**
+* Invoke remote PowerShell to ad01 from mgmt01
+  * Enter-PSSession ad01-rune
+  * Install-WindowsFeature DHCP -IncludeManagementTools
+    * ![image](https://github.com/user-attachments/assets/15bf974b-ed21-492b-8c61-3754bfc028e3)
+  * Validation:
+    * Get-DhcpServerInDc
+    * ![image](https://github.com/user-attachments/assets/1ca8de8a-8cca-4756-8e21-f74e74cbf9ad)
+***
+**Configuring DHCP**
+* Open DHCP Manager
+  * ![image](https://github.com/user-attachments/assets/b5c31c6a-0389-4d8e-849c-456b3b227ada)
+* ad01 > IPv4 > New Scope
+  * ![image](https://github.com/user-attachments/assets/ef17f95d-3868-4c83-ad9d-413fbec2f612)
+  * Name: Rune's Network Scope
+  * Start IP address: 10.0.5.150
+  * End IP address: 10.0.5.175
+  * Subnet Mask: /24 (255.255.255.0)
+    * ![image](https://github.com/user-attachments/assets/c41f9651-b06d-4766-99ae-878645b5ee97)
+  * No exclusions needed
+  * Leave lease time as default
+  * Router: 10.0.5.2 > Add
+    * ![image](https://github.com/user-attachments/assets/7b3bdb5d-6227-4b3d-a17d-89f5c34a1f6c)
+  * DNS: 10.0.5.5
+    * ![image](https://github.com/user-attachments/assets/7d3dfabf-803d-4e5d-8ef7-4519b52da401)
+  * No WINS Servers
+  * Activate scope now and finish wizard
 ***
 **Troubleshooting**
 * x
