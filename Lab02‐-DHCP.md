@@ -73,6 +73,11 @@ Configure ad01 to be a DHCP server and configure wks01 to receive DHCP services 
 * Network Connections > Ethernet0 > Properties > IPv4 > Obtain IP address automatically
   * ![image](https://github.com/user-attachments/assets/c5abb49f-e798-455a-a15e-a836963ef946)
 ***
+**xxx***
+* ![image](https://github.com/user-attachments/assets/20eb5066-29f4-4b9c-bed3-44923714afd0)
+* ![image](https://github.com/user-attachments/assets/1aec1698-8882-46f1-bb33-88d9e68dc737)
+* ![image](https://github.com/user-attachments/assets/59a40e8b-0e25-49c8-b103-a912352d9a62)
+
 **Troubleshooting**
 * x
 ***
