@@ -89,9 +89,9 @@ Configure ad01 to be a DHCP server and configure wks01 to receive DHCP services 
   * $dnsServer calls on $netConfig and obtains the DNS server of that network adapter
   * Write-Host is used to display all the variables and other text to create an organized way of displaying the results of the script.
 *** 
-
 **Troubleshooting**
 * It took a while for wks01's network adapter to update to use DHCP instead of the manual IP configuration. I reset the entire machine multiple times and re-configured before realizing it was just a time issue, so I let it sit for 5 minutes and my IP address switched over to DHCP.
 * When making dhcp_check.ps1, I found that one cmdlet (Get-ADUser) I found and wanted to include was not automatically installed on my PowerShell. I ran the command "Get-WindowsCapability -Online | Where-Object {$_.Name -like "*ActiveDirectory.DS-LDS*" | Add-Windows-Capability -Online" 
 ***
 **Reflection** <br></br>
+This lab was a good refresh on how to configure DHCP using a Windows Machine. I also appreciated the exercise in PowerShell scripting since I want to have more familiarity with cmdlets and I got to learn and get familiar with them.
