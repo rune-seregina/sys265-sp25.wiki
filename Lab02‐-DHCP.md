@@ -73,13 +73,14 @@ Configure ad01 to be a DHCP server and configure wks01 to receive DHCP services 
 * Network Connections > Ethernet0 > Properties > IPv4 > Obtain IP address automatically
   * ![image](https://github.com/user-attachments/assets/c5abb49f-e798-455a-a15e-a836963ef946)
 ***
-**xxx***
+**dhcp_check.ps1***
 * ![image](https://github.com/user-attachments/assets/20eb5066-29f4-4b9c-bed3-44923714afd0)
 * ![image](https://github.com/user-attachments/assets/1aec1698-8882-46f1-bb33-88d9e68dc737)
 * ![image](https://github.com/user-attachments/assets/59a40e8b-0e25-49c8-b103-a912352d9a62)
 
 **Troubleshooting**
-* x
+* It took a while for wks01's network adapter to update to use DHCP instead of the manual IP configuration. I reset the entire machine multiple times and re-configured before realizing it was just a time issue, so I let it sit for 5 minutes and my IP address switched over to DHCP.
+* When making dhcp_check.ps1, I found that one cmdlet (Get-ADUser) I found and wanted to include was not automatically installed on my PowerShell. I ran the command "Get-WindowsCapability -Online | Where-Object {$_.Name -like "*ActiveDirectory.DS-LDS*" | Add-Windows-Capability -Online" 
 ***
 **Reflection** <br></br>
 x
