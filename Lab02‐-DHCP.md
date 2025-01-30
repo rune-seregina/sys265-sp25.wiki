@@ -76,6 +76,10 @@ Configure ad01 to be a DHCP server and configure wks01 to receive DHCP services 
 ***
 **dhcp_check.ps1***
 * This is a PowerShell script I created that displays some relevant data elements related to DHCP for the given computer. I included the domain named user (full name and username), IPv4 address, DHCP server address, the default gateway address, and the DNS server's address.
+* Creating a PowerShell script is easiest in NotePad. I did this by typing my cmdlets into NP, then saving the files as a ".ps1" file in the "All Files" category.
+* To execute a PS script, the following command needs to be run to set the execution policy to allow users to run scripts:
+  * Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+  * Now, change directory to where the script is (eg. cd Desktop) and execute commands with ./
 * ![image](https://github.com/user-attachments/assets/20eb5066-29f4-4b9c-bed3-44923714afd0)
 * ![image](https://github.com/user-attachments/assets/1aec1698-8882-46f1-bb33-88d9e68dc737)
 * ![image](https://github.com/user-attachments/assets/59a40e8b-0e25-49c8-b103-a912352d9a62)
