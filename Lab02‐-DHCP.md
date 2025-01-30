@@ -77,13 +77,21 @@ Configure ad01 to be a DHCP server and configure wks01 to receive DHCP services 
 **dhcp_check.ps1***
 * This is a PowerShell script I created that displays some relevant data elements related to DHCP for the given computer. I included the domain named user (full name and username), IPv4 address, DHCP server address, the default gateway address, and the DNS server's address.
 * ![image](https://github.com/user-attachments/assets/20eb5066-29f4-4b9c-bed3-44923714afd0)
-* My 
 * ![image](https://github.com/user-attachments/assets/1aec1698-8882-46f1-bb33-88d9e68dc737)
 * ![image](https://github.com/user-attachments/assets/59a40e8b-0e25-49c8-b103-a912352d9a62)
+* My comments explain what each step is doing, and the output of each cmdlet is at the very end.
+  * First, the variable $userName is a "Windows Identity", which represents a Windows user, within the namespace of System Security Principal. This would return the full domain and user name in the DOMAIN\username format. To only display the username portion, I used the ".Split('\')" to only assign the second part of this cmdlet to the function (the username). Now this variable stores "rune.seregina-adm".
+  * Next, $fullName stores the Display Name (full name) of the user, by calling on the $userName variable and getting the display name of this user using the cmdlet "Get-ADUser". 
+  * $netConfig retrieves and stores network configuration, using the cmdlet "Get-WmiObject" and retrieving all network adapters "Win_32NetworkAdapterConfiguration", and then narrowing this down to only obtain the network adapters that have IP enabled and DHCP enabled "$_.IPEnabled -eq $true -and $_>DHCPEnabled -eq $true". This variable is used when obtaining the IPv4 address, DHCP server, default gateway, and DNS server for the specific adapter.
+  * $dhcpServer calls on $netConfig and obtains the DHCP server of that network adapter
+  * $ipv4Address calls on $netConfig and obtains the IPv4 address of that network adapter. The [0] is a way of calling on PowerShell arrays, referring to the first element of the array.
+  * $gateway calls on $netConfig and obtains the default gateway of that network adapter
+  * $dnsServer calls on $netConfig and obtains the DNS server of that network adapter
+  * Write-Host is used to display all the variables and other text to create an organized way of displaying the results of the script.
+*** 
 
 **Troubleshooting**
 * It took a while for wks01's network adapter to update to use DHCP instead of the manual IP configuration. I reset the entire machine multiple times and re-configured before realizing it was just a time issue, so I let it sit for 5 minutes and my IP address switched over to DHCP.
 * When making dhcp_check.ps1, I found that one cmdlet (Get-ADUser) I found and wanted to include was not automatically installed on my PowerShell. I ran the command "Get-WindowsCapability -Online | Where-Object {$_.Name -like "*ActiveDirectory.DS-LDS*" | Add-Windows-Capability -Online" 
 ***
 **Reflection** <br></br>
-x
