@@ -1,13 +1,11 @@
 **Objective** <br></br>
 Configure ad01 to be a DHCP server and configure wks01 to receive DHCP services from ad01.
 ***
-**Vocab**
-* x
-***
 **Resources used:**
 * SYS255 Labs: https://docs.google.com/document/d/1fGtUcwb7131nRH1fk4nGSGXXOA4GkZb4n1snCJmlGeU/edit#heading=h.23gysb7e448l <br></br>
 * SYS265 Labs: https://docs.google.com/document/d/1549pq-JNdN6JLoh6C89aoi4PEQvcrqgThyiJgsuOAIE/edit?usp=sharing
 * https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/quickstart-install-configure-dhcp-server?tabs=powershell
+* https://learn.microsoft.com/en-us/powershell/module/?view=windowsserver2025-ps
 * Perplexity AI
 ***
 **IP Assignments:**
@@ -41,9 +39,11 @@ Configure ad01 to be a DHCP server and configure wks01 to receive DHCP services 
 * Invoke remote PowerShell to ad01 from mgmt01
   * Enter-PSSession ad01-rune
   * Install-WindowsFeature DHCP -IncludeManagementTools
+      * Installs the DHCP server role on the machine,
     * ![image](https://github.com/user-attachments/assets/15bf974b-ed21-492b-8c61-3754bfc028e3)
   * Validation:
     * Get-DhcpServerInDc
+      * Retrieves the list of authorized computers that run the DHCP server service from Active Directory
     * ![image](https://github.com/user-attachments/assets/1ca8de8a-8cca-4756-8e21-f74e74cbf9ad)
 ***
 **Configuring DHCP**
@@ -65,7 +65,8 @@ Configure ad01 to be a DHCP server and configure wks01 to receive DHCP services 
   * No WINS Servers
   * Activate scope now and finish wizard
 * On the Remote PowerShell session from mgmt01 to ad01, check to make sure the new scope applied
- * Get-DhcpServerv4Scope -ComputerName "ad01-rune"
+  * Get-DhcpServerv4Scope -ComputerName "ad01-rune"
+    *  returns the IPv4 scope configuration of the specified scopes, such as all that run on a certain computer (ad01-rune). The command returned the scope I had created named "Rune's Network Scope".
   * ![image](https://github.com/user-attachments/assets/983c56cc-d1b8-46b7-88ff-d855af267757)
 ***
 **Configuring wks01**
@@ -74,7 +75,9 @@ Configure ad01 to be a DHCP server and configure wks01 to receive DHCP services 
   * ![image](https://github.com/user-attachments/assets/c5abb49f-e798-455a-a15e-a836963ef946)
 ***
 **dhcp_check.ps1***
+* This is a PowerShell script I created that displays some relevant data elements related to DHCP for the given computer. I included the domain named user (full name and username), IPv4 address, DHCP server address, the default gateway address, and the DNS server's address.
 * ![image](https://github.com/user-attachments/assets/20eb5066-29f4-4b9c-bed3-44923714afd0)
+* My 
 * ![image](https://github.com/user-attachments/assets/1aec1698-8882-46f1-bb33-88d9e68dc737)
 * ![image](https://github.com/user-attachments/assets/59a40e8b-0e25-49c8-b103-a912352d9a62)
 
