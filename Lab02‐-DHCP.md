@@ -16,7 +16,7 @@ Configure ad01 to be a DHCP server and configure wks01 to receive DHCP services 
 * wks01/ad01/mgmt01 default gateway: 10.0.5.2/24
 * ad01-rune ip: 10.0.5.5/24
 * mgmt01-rune ip: 10.0.5.10/24
-* web01-rune ip: 10.0.5.200/24
+* web01-rune ip: 10.0.5.150/24 (or as configured by DHCP)
 * nmon01-rune ip: 10.0.5.11
 ***
 **Accounts:**
