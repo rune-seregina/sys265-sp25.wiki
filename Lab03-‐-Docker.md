@@ -4,8 +4,9 @@ x
 **Resources used:**
 * SYS255 Labs: https://docs.google.com/document/d/1fGtUcwb7131nRH1fk4nGSGXXOA4GkZb4n1snCJmlGeU/edit#heading=h.23gysb7e448l <br></br>
 * SYS265 Labs: https://docs.google.com/document/d/1549pq-JNdN6JLoh6C89aoi4PEQvcrqgThyiJgsuOAIE/edit?usp=sharing
-* https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/quickstart-install-configure-dhcp-server?tabs=powershell
-* x
+* https://linuxconfig.org/how-to-configure-static-ip-address-on-ubuntu-18-04-bionic-beaver-linux
+* https://stackoverflow.com/questions/38113380/how-do-i-stop-cloud-init-from-overwriting-my-hostname-on-aws-centos
+* https://www.theserverside.com/blog/Coffee-Talk-Java-News-Stories-and-Opinions/How-to-edit-the-Ubnutu-hosts-file-and-ping-a-domain-name-locally
 ***
 **IP Assignments:**
 * WAN IP (synonymous with fw interface 1/em0): 10.0.17.117/24
@@ -27,6 +28,31 @@ x
 * rune@nmon01: password A (nmon01 sudo user)
 * rune@web01: password A (web01 sudo user)
 * rune@docker01: password A
+***
+**docker01 networking & setup**
+* Using netplan to configure a static IP
+  * netplan // guide used: https://linuxconfig.org/how-to-configure-static-ip-address-on-ubuntu-18-04-bionic-beaver-linux
+    * sudo vi /etc/netplan/00-installer-config.yaml
+    * configurations should be as follows
+    * ![image](https://github.com/user-attachments/assets/0cbb95fd-1771-441e-8208-d240bd207429)
+      * all indentation needs to be correct!
+  * "sudo netplan" apply to apply config
+  * double checking all IP settings:
+    * ifconfig (install using sudo install net-tools)
+    * ip route | grep default
+* Change hostname, Hosts file, and Using cloud.cfg
+  * hostnamectl set-hostname docker01-rune
+  * /etc/hosts // guide used: https://www.theserverside.com/blog/Coffee-Talk-Java-News-Stories-and-Opinions/How-to-edit-the-Ubnutu-hosts-file-and-ping-a-domain-name-locally
+    * sudo vi /etc/hosts
+    * add docker01-rune to ipv4 section
+    * ![image](https://github.com/user-attachments/assets/1a0c4917-d24d-4161-9240-c55d0bc63e31)
+  * cloud.cfg // guide used: https://stackoverflow.com/questions/38113380/how-do-i-stop-cloud-init-from-overwriting-my-hostname-on-aws-centos
+    * sudo vi /etc/cloud/cloud.cfg
+    * change the preserve_hostname to true and add hostname
+    *![image](https://github.com/user-attachments/assets/b866e5aa-926c-41c0-8772-63b5fc38e4e5)
+* Named sudo user
+  * usermod -aG sudo // guide used: https://phoenixnap.com/kb/how-to-create-sudo-user-on-ubuntu
+    * sudo adduser rune (set password)
 ***
 **Troubleshooting**
 * x
