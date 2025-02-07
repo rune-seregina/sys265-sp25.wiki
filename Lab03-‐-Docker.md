@@ -2,10 +2,12 @@
 x
 ***
 **Resources used:**
+* SYS255 Labs: https://docs.google.com/document/d/1fGtUcwb7131nRH1fk4nGSGXXOA4GkZb4n1snCJmlGeU/edit?tab=t.0#heading=h.2ijma45asmp2
 * SYS265 Labs: https://docs.google.com/document/d/1549pq-JNdN6JLoh6C89aoi4PEQvcrqgThyiJgsuOAIE/edit?usp=sharing
 * https://linuxconfig.org/how-to-configure-static-ip-address-on-ubuntu-18-04-bionic-beaver-linux
 * https://stackoverflow.com/questions/38113380/how-do-i-stop-cloud-init-from-overwriting-my-hostname-on-aws-centos
 * https://www.theserverside.com/blog/Coffee-Talk-Java-News-Stories-and-Opinions/How-to-edit-the-Ubnutu-hosts-file-and-ping-a-domain-name-locally
+* https://ubuntu.com/server/docs/member-server-in-an-active-directory-domain
 ***
 **IP Assignments:**
 * WAN IP (synonymous with fw interface 1/em0): 10.0.17.117/24
@@ -58,7 +60,17 @@ x
   * sudo bi /etc/ssh/ssh_config
   * set PermitRootLogin to no
   * ![image](https://github.com/user-attachments/assets/c850bf81-962d-4084-9715-117fd43a0aba)
+* Use RealMD to join docker01 to domain
+  * realmd // guide used: https://ubuntu.com/server/docs/member-server-in-an-active-directory-domain
+    * sudo apt-get update    
+    * sudo apt install realmd samba
+    * sudo realm discover rune.local
+      * install necessary packages
+      * ![image](https://github.com/user-attachments/assets/28f38973-bc56-4a64-9683-15759610288c)
+    * sudo realm join rune.local
+    * realm list to double check
 ***
+
 **Troubleshooting**
 * x
 ***
