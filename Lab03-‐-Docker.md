@@ -2,7 +2,6 @@
 x
 ***
 **Resources used:**
-* SYS255 Labs: https://docs.google.com/document/d/1fGtUcwb7131nRH1fk4nGSGXXOA4GkZb4n1snCJmlGeU/edit#heading=h.23gysb7e448l <br></br>
 * SYS265 Labs: https://docs.google.com/document/d/1549pq-JNdN6JLoh6C89aoi4PEQvcrqgThyiJgsuOAIE/edit?usp=sharing
 * https://linuxconfig.org/how-to-configure-static-ip-address-on-ubuntu-18-04-bionic-beaver-linux
 * https://stackoverflow.com/questions/38113380/how-do-i-stop-cloud-init-from-overwriting-my-hostname-on-aws-centos
@@ -52,7 +51,13 @@ x
     *![image](https://github.com/user-attachments/assets/b866e5aa-926c-41c0-8772-63b5fc38e4e5)
 * Named sudo user
   * usermod -aG sudo // guide used: https://phoenixnap.com/kb/how-to-create-sudo-user-on-ubuntu
-    * sudo adduser rune (set password)
+    * sudo adduser rune (set password and other values)
+    * sudo usermod -aG sudo rune
+    * groups rune (to double check)
+* Disable root SSH
+  * sudo bi /etc/ssh/ssh_config
+  * set PermitRootLogin to no
+  * ![image](https://github.com/user-attachments/assets/c850bf81-962d-4084-9715-117fd43a0aba)
 ***
 **Troubleshooting**
 * x
