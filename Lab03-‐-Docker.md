@@ -72,9 +72,20 @@ x
 * Add DNS records on mgmt01
   * mgm01 > Server Manager > ad01-rune > DNS manager > Forward Lookup Zones > rune.local > New Host (A or AAAA) > Add in details as so
   * ![image](https://github.com/user-attachments/assets/bf11d381-25b6-4604-8778-d7cf373502fa)
-
 ***
-
+**Install Docker**
+* docker // guide used: https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-20-04
+  * sudo apt install apt-transport-https ca-certificates curl software-properties-common
+  * curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+  * sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu focal stable"
+  * apt-cache policy docker-ce
+  * sudo apt install docker-ce
+  * sudo systemctl status docker
+  * sudo usermod -aG docker rune
+  * su - rune
+  * groups
+  * docker version (test)
+***
 **Troubleshooting**
 * x
 ***
