@@ -8,6 +8,8 @@ x
 * https://stackoverflow.com/questions/38113380/how-do-i-stop-cloud-init-from-overwriting-my-hostname-on-aws-centos
 * https://www.theserverside.com/blog/Coffee-Talk-Java-News-Stories-and-Opinions/How-to-edit-the-Ubnutu-hosts-file-and-ping-a-domain-name-locally
 * https://ubuntu.com/server/docs/member-server-in-an-active-directory-domain
+* https://www.softwarelearningacademy.com.tr/docker-nedir/#:~:text=DEVOPS%20(%20DOCKER%20).%20DevOps%2C%20yaz%C4%B1l%C4%B1m%20geli%C5%9Ftirme,operations)%20aras%C4%B1ndaki%20i%C5%9Fbirli%C4%9Fini%20ve%20ileti%C5%9Fimi%20g%C3%BC%C3%A7lendirmeyi%20ama%C3%A7layan
+* Perplexity AI
 ***
 **IP Assignments:**
 * WAN IP (synonymous with fw interface 1/em0): 10.0.17.117/24
@@ -110,7 +112,9 @@ x
 * browse to docker01-rune:8000
   * PowerShell > Start-Process "http:docker01-rune:8000"
   * ![image](https://github.com/user-attachments/assets/32318ed6-220f-4983-b9be-24465b4bbd65)
-
+***
+**Dockerized Wordpress**
+* dockerized wordpress // guide used: https://github.com/docker/awesome-compose/tree/master/wordpress-mysql
 
 ***
 **Troubleshooting**
