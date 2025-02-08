@@ -33,79 +33,79 @@ x
 **docker01 networking & setup**
 * Using netplan to configure a static IP
   * netplan // guide used: https://linuxconfig.org/how-to-configure-static-ip-address-on-ubuntu-18-04-bionic-beaver-linux
-    * sudo vi /etc/netplan/00-installer-config.yaml
+    * `sudo vi /etc/netplan/00-installer-config.yaml`
     * configurations should be as follows
     * ![image](https://github.com/user-attachments/assets/0cbb95fd-1771-441e-8208-d240bd207429)
       * all indentation needs to be correct!
-  * "sudo netplan" apply to apply config
+  * `sudo netplan` apply to apply config
   * double checking all IP settings:
-    * ifconfig (install using sudo install net-tools)
-    * ip route | grep default
+    * `ifconfig` (`install using sudo install net-tools`)
+    * `ip route | grep default`
 * Change hostname, Hosts file, and Using cloud.cfg
-  * hostnamectl set-hostname docker01-rune
+  * `hostnamectl set-hostname docker01-rune`
   * /etc/hosts // guide used: https://www.theserverside.com/blog/Coffee-Talk-Java-News-Stories-and-Opinions/How-to-edit-the-Ubnutu-hosts-file-and-ping-a-domain-name-locally
-    * sudo vi /etc/hosts
-    * add docker01-rune to ipv4 section
+    * `sudo vi /etc/hosts`
+    * `add docker01-rune to ipv4 section`
     * ![image](https://github.com/user-attachments/assets/1a0c4917-d24d-4161-9240-c55d0bc63e31)
   * cloud.cfg // guide used: https://stackoverflow.com/questions/38113380/how-do-i-stop-cloud-init-from-overwriting-my-hostname-on-aws-centos
-    * sudo vi /etc/cloud/cloud.cfg
+    * `sudo vi /etc/cloud/cloud.cfg`
     * change the preserve_hostname to true and add hostname
     *![image](https://github.com/user-attachments/assets/b866e5aa-926c-41c0-8772-63b5fc38e4e5)
 * Named sudo user
   * usermod -aG sudo // guide used: https://phoenixnap.com/kb/how-to-create-sudo-user-on-ubuntu
-    * sudo adduser rune (set password and other values)
-    * sudo usermod -aG sudo rune
-    * groups rune (to double check)
+    * `sudo adduser rune` (set password and other values)
+    * `sudo usermod -aG sudo rune`
+    * `groups rune` (to double check)
 * Disable root SSH
-  * sudo bi /etc/ssh/ssh_config
+  * `sudo vi /etc/ssh/ssh_config`
   * set PermitRootLogin to no
   * ![image](https://github.com/user-attachments/assets/c850bf81-962d-4084-9715-117fd43a0aba)
 * Use RealMD to join docker01 to domain
   * realmd // guide used: https://docs.google.com/document/d/1fGtUcwb7131nRH1fk4nGSGXXOA4GkZb4n1snCJmlGeU/edit?tab=t.0#heading=h.d3f7p27afzlu
-    * sudo apt-get update    
-    * sudo apt install realmd samba
-    * sudo realm discover rune.local
+    * `sudo apt-get update`    
+    * `sudo apt install realmd samba`
+    * `sudo realm discover rune.local`
       * install necessary packages
       * ![image](https://github.com/user-attachments/assets/28f38973-bc56-4a64-9683-15759610288c)
-    * sudo realm join rune.local
-    * realm list to double check
+    * `sudo realm join rune.local`
+    * `realm list` to double check
 * Add DNS records on mgmt01
   * mgm01 > Server Manager > ad01-rune > DNS manager > Forward Lookup Zones > rune.local > New Host (A or AAAA) > Add in details as so
   * ![image](https://github.com/user-attachments/assets/bf11d381-25b6-4604-8778-d7cf373502fa)
 ***
 **Install Docker & Docker Compose**
 * docker // guide used: https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-20-04
-  * sudo apt install apt-transport-https ca-certificates curl software-properties-common
-  * curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
-  * sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu focal stable"
-  * apt-cache policy docker-ce
-  * sudo apt install docker-ce
-  * sudo systemctl status docker
-  * sudo usermod -aG docker rune
-  * su - rune
-  * groups
-  * docker version (test)
+  * `sudo apt install apt-transport-https ca-certificates curl software-properties-common`
+  * `curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -`
+  * `sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu focal stable"`
+  * `apt-cache policy docker-ce`
+  * `sudo apt install docker-ce`
+  * `sudo systemctl status docker`
+  * `sudo usermod -aG docker rune`
+  * `su - rune`
+  * `groups`
+  * `docker version` (test)
 * docker compose // guide used: https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-compose-on-ubuntu-20-04
-  * sudo curl -L "https://github.com/docker/compose/releases/download/1.29.2/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
-  * sudo chmod +x /usr/local/bin/docker-compose
-  * docker-compose --version
+  * `sudo curl -L "https://github.com/docker/compose/releases/download/1.29.2/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose`
+  * `sudo chmod +x /usr/local/bin/docker-compose`
+  * `docker-compose --version`
 * test docker container with hello message
-  * docker run --rm archlinux:latest /bin/echo "HELLO SYS265 FROM RUNE"
+  * `docker run --rm archlinux:latest /bin/echo "HELLO SYS265 FROM RUNE"`
 ***
 **Creating a sample Python web app using Docker:**
 * Resources used: https://www.softwarelearningacademy.com.tr/docker-nedir/#:~:text=DEVOPS%20(%20DOCKER%20).%20DevOps%2C%20yaz%C4%B1l%C4%B1m%20geli%C5%9Ftirme,operations)%20aras%C4%B1ndaki%20i%C5%9Fbirli%C4%9Fini%20ve%20ileti%C5%9Fimi%20g%C3%BC%C3%A7lendirmeyi%20ama%C3%A7layan
 * Perplexity AI
 <br></br>
-* mkdir python-docker-app
-* cd python-docker-app
-* vi app.py
+* `mkdir python-docker-app`
+* `cd python-docker-app`
+* `vi app.py`
   * ![image](https://github.com/user-attachments/assets/9b2a3a35-a33e-44b6-a36a-6e43590a8336)
-* vi requirements.txt
+* `vi requirements.txt`
   * ![image](https://github.com/user-attachments/assets/14e60428-8f2b-4cb1-9828-0d73e097945b)
-* vi Dockerfile
+* `vi Dockerfile`
   * ![image](https://github.com/user-attachments/assets/53deaa32-0b06-4f01-a4f0-9116eebd3caa)
-* docker build -t python-docker-image .
-* docker run -d -P 8000:5000 python-docker-image
+* `docker build -t python-docker-image .`
+* `docker run -d -P 8000:5000 python-docker-image`
 
 ***
 **Troubleshooting**
