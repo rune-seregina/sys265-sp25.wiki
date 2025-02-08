@@ -73,7 +73,7 @@ x
   * mgm01 > Server Manager > ad01-rune > DNS manager > Forward Lookup Zones > rune.local > New Host (A or AAAA) > Add in details as so
   * ![image](https://github.com/user-attachments/assets/bf11d381-25b6-4604-8778-d7cf373502fa)
 ***
-**Install Docker**
+**Install Docker & Docker Compose**
 * docker // guide used: https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-20-04
   * sudo apt install apt-transport-https ca-certificates curl software-properties-common
   * curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
@@ -85,9 +85,13 @@ x
   * su - rune
   * groups
   * docker version (test)
+* docker compose // guide used: https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-compose-on-ubuntu-20-04
+  * sudo curl -L "https://github.com/docker/compose/releases/download/1.29.2/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+  * sudo chmod +x /usr/local/bin/docker-compose
+  * docker-compose --version
 ***
 **Troubleshooting**
-* x
+* Had some trouble with errors popping up when trying to join docker01-rune to the rune.local domain. Ended up referencing the SYS255 lab using realmd and tweaking the commands to use Ubuntu's apt package management system.
 ***
 **Reflection** <br></br>
 x
