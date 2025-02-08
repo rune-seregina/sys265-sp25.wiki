@@ -1,5 +1,12 @@
 **Objective** <br></br>
-x
+The objective of this lab was to configure the docker01 VM and gain familiarity with basic docker concepts and commands.
+***
+**Vocab**
+* Docker: a software platform for operating applications in containers
+  * Containers: isolated environments with all requirements needed to run an application
+  * Docker image: read-only templates containing instructions for creating a specific container
+  * Dockerfiles: text files containing instructions for creating a docker image
+* Containerization: the method of packaging software code into a single unit (container)
 ***
 **Resources used:**
 * SYS255 Labs: https://docs.google.com/document/d/1fGtUcwb7131nRH1fk4nGSGXXOA4GkZb4n1snCJmlGeU/edit?tab=t.0#heading=h.2ijma45asmp2
@@ -142,4 +149,4 @@ x
 Disable-InternetExplorerESC`
 ***
 **Reflection** <br></br>
-x
+What a doozy. Not only did this lab have a lot of new concepts but had a lot of troubleshooting to get things working as they should. I was not previously familiar with the uses and configuration of dockers so this was a great learning opportunity.
