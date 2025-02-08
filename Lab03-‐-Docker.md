@@ -61,7 +61,7 @@ x
   * set PermitRootLogin to no
   * ![image](https://github.com/user-attachments/assets/c850bf81-962d-4084-9715-117fd43a0aba)
 * Use RealMD to join docker01 to domain
-  * realmd // guide used: https://ubuntu.com/server/docs/member-server-in-an-active-directory-domain
+  * realmd // guide used: https://docs.google.com/document/d/1fGtUcwb7131nRH1fk4nGSGXXOA4GkZb4n1snCJmlGeU/edit?tab=t.0#heading=h.d3f7p27afzlu
     * sudo apt-get update    
     * sudo apt install realmd samba
     * sudo realm discover rune.local
@@ -69,6 +69,10 @@ x
       * ![image](https://github.com/user-attachments/assets/28f38973-bc56-4a64-9683-15759610288c)
     * sudo realm join rune.local
     * realm list to double check
+* Add DNS records on mgmt01
+  * mgm01 > Server Manager > ad01-rune > DNS manager > Forward Lookup Zones > rune.local > New Host (A or AAAA) > Add in details as so
+  * ![image](https://github.com/user-attachments/assets/bf11d381-25b6-4604-8778-d7cf373502fa)
+
 ***
 
 **Troubleshooting**
