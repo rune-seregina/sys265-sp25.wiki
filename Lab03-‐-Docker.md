@@ -50,7 +50,7 @@ x
   * cloud.cfg // guide used: https://stackoverflow.com/questions/38113380/how-do-i-stop-cloud-init-from-overwriting-my-hostname-on-aws-centos
     * `sudo vi /etc/cloud/cloud.cfg`
     * change the preserve_hostname to true and add hostname
-    *![image](https://github.com/user-attachments/assets/b866e5aa-926c-41c0-8772-63b5fc38e4e5)
+    * ![image](https://github.com/user-attachments/assets/b866e5aa-926c-41c0-8772-63b5fc38e4e5)
 * Named sudo user
   * usermod -aG sudo // guide used: https://phoenixnap.com/kb/how-to-create-sudo-user-on-ubuntu
     * `sudo adduser rune` (set password and other values)
@@ -103,9 +103,11 @@ x
 * `vi requirements.txt`
   * ![image](https://github.com/user-attachments/assets/14e60428-8f2b-4cb1-9828-0d73e097945b)
 * `vi Dockerfile`
-  * ![image](https://github.com/user-attachments/assets/53deaa32-0b06-4f01-a4f0-9116eebd3caa)
+  * ![image](https://github.com/user-attachments/assets/daa61f6a-7ae1-40e0-b65b-538c768f3dfa)
 * `docker build -t python-docker-image .`
-* `docker run -d -P 8000:5000 python-docker-image`
+* `docker run -d -p 8000:5000 python-docker-image`
+* `docker ps`
+* browse to docker01-rune:8000
 
 ***
 **Troubleshooting**
