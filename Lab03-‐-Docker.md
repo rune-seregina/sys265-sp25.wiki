@@ -115,11 +115,31 @@ x
 ***
 **Dockerized Wordpress**
 * dockerized wordpress // guide used: https://github.com/docker/awesome-compose/tree/master/wordpress-mysql
-
+* `mkdir DockerizedWordPress`
+* `cd /DockerizedWordPress`
+* `nano docker-compose.yml`
+* config from the guide:
+  * ![image](https://github.com/user-attachments/assets/3f53c104-d81f-4d25-97cb-51e4d8170632)
+  * ![image](https://github.com/user-attachments/assets/0d6f0f68-f425-4c40-b4cf-847889cf038a)
+* `docker compose up -d`
+* `docker ps`
+  * ![image](https://github.com/user-attachments/assets/cc6b5c49-7b83-4a6c-95bf-acc6d96f9dd2)
+* Browse to docker01-rune/wp-admin/install.php
+  * ![image](https://github.com/user-attachments/assets/d7f2ff3b-5e51-48ee-b653-95192be57b58)
 ***
 **Troubleshooting**
 * Had some trouble with errors popping up when trying to join docker01-rune to the rune.local domain. Ended up referencing the SYS255 lab using realmd and tweaking the commands to use Ubuntu's apt package management system.
 * docker run -d -P training/webapp python app.py was too depreciated and didn't work. I decided to make my own sample Python webapp for Docker!
+* My IE Enhanced Security Configuration was messing up a lot of things during the Dockerized WordPress install. I found out that it was bugged in my Server Manager and was refusing to shut off. I found this command which worked to shut it off:
+  * `function Disable-InternetExplorerESC {
+    $AdminKey = "HKLM:\SOFTWARE\Microsoft\Active Setup\Installed Components\{A509B1A7-37EF-4b3f-8CFC-4F3A74704073}"
+    $UserKey = "HKLM:\SOFTWARE\Microsoft\Active Setup\Installed Components\{A509B1A8-37EF-4b3f-8CFC-4F3A74704073}"
+    Set-ItemProperty -Path $AdminKey -Name "IsInstalled" -Value 0
+    Set-ItemProperty -Path $UserKey -Name "IsInstalled" -Value 0
+    Stop-Process -Name Explorer -Force
+    Write-Host "IE Enhanced Security Configuration (ESC) has been disabled." -ForegroundColor Green
+}
+Disable-InternetExplorerESC`
 ***
 **Reflection** <br></br>
 x
