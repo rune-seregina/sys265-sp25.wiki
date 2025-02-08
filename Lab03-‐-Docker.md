@@ -100,6 +100,7 @@ The objective of this lab was to configure the docker01 VM and gain familiarity 
   * `docker-compose --version`
 * test docker container with hello message
   * `docker run --rm archlinux:latest /bin/echo "HELLO SYS265 FROM RUNE"`
+    * `docker run` runs a command from a new container.
 ***
 **Creating a sample Python web app using Docker:**
 * Resources used: https://www.softwarelearningacademy.com.tr/docker-nedir/#:~:text=DEVOPS%20(%20DOCKER%20).%20DevOps%2C%20yaz%C4%B1l%C4%B1m%20geli%C5%9Ftirme,operations)%20aras%C4%B1ndaki%20i%C5%9Fbirli%C4%9Fini%20ve%20ileti%C5%9Fimi%20g%C3%BC%C3%A7lendirmeyi%20ama%C3%A7layan
