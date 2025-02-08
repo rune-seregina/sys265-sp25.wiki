@@ -89,9 +89,28 @@ x
   * sudo curl -L "https://github.com/docker/compose/releases/download/1.29.2/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
   * sudo chmod +x /usr/local/bin/docker-compose
   * docker-compose --version
+* test docker container with hello message
+  * docker run --rm archlinux:latest /bin/echo "HELLO SYS265 FROM RUNE"
+***
+**Creating a sample Python web app using Docker:**
+* Resources used: https://www.softwarelearningacademy.com.tr/docker-nedir/#:~:text=DEVOPS%20(%20DOCKER%20).%20DevOps%2C%20yaz%C4%B1l%C4%B1m%20geli%C5%9Ftirme,operations)%20aras%C4%B1ndaki%20i%C5%9Fbirli%C4%9Fini%20ve%20ileti%C5%9Fimi%20g%C3%BC%C3%A7lendirmeyi%20ama%C3%A7layan
+* Perplexity AI
+<br></br>
+* mkdir python-docker-app
+* cd python-docker-app
+* vi app.py
+  * ![image](https://github.com/user-attachments/assets/9b2a3a35-a33e-44b6-a36a-6e43590a8336)
+* vi requirements.txt
+  * ![image](https://github.com/user-attachments/assets/14e60428-8f2b-4cb1-9828-0d73e097945b)
+* vi Dockerfile
+  * ![image](https://github.com/user-attachments/assets/53deaa32-0b06-4f01-a4f0-9116eebd3caa)
+* docker build -t python-docker-image .
+* docker run -d -P 8000:5000 python-docker-image
+
 ***
 **Troubleshooting**
 * Had some trouble with errors popping up when trying to join docker01-rune to the rune.local domain. Ended up referencing the SYS255 lab using realmd and tweaking the commands to use Ubuntu's apt package management system.
+* docker run -d -P training/webapp python app.py was too depreciated and didn't work. I decided to make my own sample Python webapp for Docker!
 ***
 **Reflection** <br></br>
 x
