@@ -108,6 +108,9 @@ x
 * `docker run -d -p 8000:5000 python-docker-image`
 * `docker ps`
 * browse to docker01-rune:8000
+  * PowerShell > Start-Process "http:docker01-rune:8000"
+  * ![image](https://github.com/user-attachments/assets/32318ed6-220f-4983-b9be-24465b4bbd65)
+
 
 ***
 **Troubleshooting**
