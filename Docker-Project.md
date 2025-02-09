@@ -116,7 +116,7 @@ volumes:
   redis_data:
 ```
 <br></br>
-* `docker-compose up --build`
+* `docker compose up --build`
 <br></br>
 
 Now looks like this!
@@ -156,3 +156,9 @@ if __name__ == "__main__":
     app.run(debug=True, host='0.0.0.0')
 ```
 <br></br>
+* docker compose up --build
+
+Looks better!
+
+<br></br>
+![image](https://github.com/user-attachments/assets/6722807f-ed50-4662-83ae-57b70e8b2533)
