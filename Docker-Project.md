@@ -18,11 +18,37 @@ Sample Python web app:
 * `mkdir python-docker-app`
 * `cd python-docker-app`
 * `vi app.py`
-  * ![image](https://github.com/user-attachments/assets/9b2a3a35-a33e-44b6-a36a-6e43590a8336)
+> from flask import Flask
+> 
+> app = Flask(__name__)
+> 
+> @app.route('/')
+> def hello():
+>    return "Hello, Docker!"
+> 
+> if __name__ == "__main__":
+>    app.run(debug=True, host='0.0.0.0')
 * `vi requirements.txt`
-  * ![image](https://github.com/user-attachments/assets/14e60428-8f2b-4cb1-9828-0d73e097945b)
+> Flask==2.3.2
 * `vi Dockerfile`
-  * ![image](https://github.com/user-attachments/assets/daa61f6a-7ae1-40e0-b65b-538c768f3dfa)
+> FROM python:3.9-slim
+> 
+> WORKDIR /app
+> COPY app.py /app/app.py
+> 
+> RUN apt-get update && apt-get install -y --no-install-recommends \
+>     build-essential \
+>     && rm -rf /var/lib/apt/lists/*
+> 
+> COPY requirements.txt .
+> RUN pip install --no-cache-dir --upgrade pip && \
+>     pip install --no-cache-dir -r requirements.txt
+>
+> COPY . /.
+> 
+> CMD ["python", "app.py"]
+> 
+> EXPOSE 5000
 * `docker build -t python-docker-image .`
 * `docker run -d -p 8000:5000 python-docker-image`
 * `docker ps`
@@ -41,6 +67,8 @@ Sample Python web app:
 >    return f"Hello, Docker! This page has been viewed {visit_count} times."
 > 
 > if __name__ == "__main__":
-    app.run(debug=True, host='0.0.0.0')
-
+>    app.run(debug=True, host='0.0.0.0')
+* vi requirements.txt
+> Flask==2.3.2
+> redis==4.5.5
 
