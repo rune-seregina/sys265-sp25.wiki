@@ -118,7 +118,9 @@ volumes:
 <br></br>
 * `docker-compose up --build`
 <br></br>
+
 Now looks like this!
+
 <br></br>
 ![image](https://github.com/user-attachments/assets/4e0d6b3a-aad7-4a63-814b-b320222178a4)
 
