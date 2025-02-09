@@ -28,5 +28,19 @@ Sample Python web app:
 * `docker ps`
 *** 
 **Converting this to a multi-container Docker Compose with a Redis Database:**
+* `vi app.py`
+> from flask import Flask
+> import redis
+> 
+> app = Flask(__name__)
+> redis_client = redis.Redis(host='redis', port=6379)
+> 
+> @app.route('/')
+> def hello():
+>    visit_count = redis_client.incr('visits')
+>    return f"Hello, Docker! This page has been viewed {visit_count} times."
+> 
+> if __name__ == "__main__":
+    app.run(debug=True, host='0.0.0.0')
 
 
