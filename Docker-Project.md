@@ -162,3 +162,8 @@ Looks better!
 
 <br></br>
 ![image](https://github.com/user-attachments/assets/6722807f-ed50-4662-83ae-57b70e8b2533)
+***
+* `docker ps`
+* `docker exec -it python-docker-app-redis-1 sh`
+* `redis-cli`
+* `GET visits`
