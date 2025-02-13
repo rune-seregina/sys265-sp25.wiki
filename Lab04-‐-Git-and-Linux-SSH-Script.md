@@ -35,8 +35,31 @@ x
 * `git --version`
 * `git clone https://github.com/rune-seregina/sys265-sp25
   * ![image](https://github.com/user-attachments/assets/b5c147a0-a198-4359-b026-387e952d11f8)
-* **Cloning and Directory Structure**
+* **Directory Structure**
+* `mkdir ~/sys265-sp25/docker01`
+* `mkdir ~/sys265-sp25/docker01/dockerproject`
+* `mv app.py ~/sys265-sp25/docker01/dockerproject/app.py`
+* `mv docker-compose.yml ~/sys265-sp25/docker01/dockerproject/docker-compose.yml`
+* `mv Dockerfile ~/sys265-sp25/docker01/dockerproject/Dockerfile`
+* `mv requirements.txt ~/sys265-sp25/docker01/dockerproject/requirements.txt`
+* `sudo apt install try`
+* `tree`
+  * ![image](https://github.com/user-attachments/assets/c5d0d1b5-8569-4f1e-85ce-40f8ef1edc61)
+* `echo "docker01 configuration" >> README.md`
+* `git add .`
+* `git status`
+  * ![image](https://github.com/user-attachments/assets/2606e142-916f-41db-9095-d362fab46a98)
+* `git config user.email rune.seregina@mymail.champlain.edu`
+* `git conig user.name rune`
+* `git commit -m "added a readme`
 * **Personal Access Token**
+* Guide used: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token
+* Developer Settings > Personal Access Token > Generate new token > Set expiration, scopes, permissions
+* Save this token securely
+* Use it as a password when prompted such as when using the "git push" command
+* `git push`
+* ![image](https://github.com/user-attachments/assets/d9182af2-3ad3-4fee-b339-ef5534b89be4)
+
 ***
 **Reflection** <br></br>
 x
