@@ -66,6 +66,7 @@ x
   * `git clone https://github.com/rune-seregina/sys265-sp25`
   * `cd sys265-sp25`
   * `mkdir ~/Desktop/sys265-sp25/mgmt01`
+  * `cd ~/Desktop/sys265-sp25/mgmt01`
   * `hostname`
   * `echo hostname >> README.md`
   * `git add .`
@@ -77,8 +78,10 @@ x
   * ![image](https://github.com/user-attachments/assets/008001b6-2a5e-49f7-aa45-b06ed66d39eb)
 * Commit
   * ![image](https://github.com/user-attachments/assets/af2f9d75-0cd7-4467-a6ff-913a5e291dc0)
-
-
+***
+**Installing Git on CentOS (web01-rune):**
+* `sudo yum install git`
+* `git clone https://github.com/rune-seregina/sys265-sp25`
 ***
 **Reflection** <br></br>
 x
