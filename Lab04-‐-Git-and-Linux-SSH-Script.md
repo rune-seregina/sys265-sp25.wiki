@@ -29,7 +29,7 @@ x
 * rune@web01: password A (web01 sudo user)
 * rune@docker01: password A
 ***
-**Installing Git on Docker01**
+**Installing Git on Ubuntu (docker01)**
 * **Basic Installation:**
 * `sudo apt-get install git`
 * `git --version`
@@ -59,6 +59,25 @@ x
 * Use it as a password when prompted such as when using the "git push" command
 * `git push`
 * ![image](https://github.com/user-attachments/assets/d9182af2-3ad3-4fee-b339-ef5534b89be4)
+***
+**Installing Git on Windows (mgmt01):**
+* Visit: https://git-scm.com/downloads/win
+* Similar steps, clone repo
+  * `git clone https://github.com/rune-seregina/sys265-sp25`
+  * `cd sys265-sp25`
+  * `mkdir ~/Desktop/sys265-sp25/mgmt01`
+  * `hostname`
+  * `echo hostname >> README.md`
+  * `git add .`
+  * `git status`
+  * `git commit -m "mgmt01 readme"`
+ * Use a code to authenticate (browser login was finicky)
+* ![image](https://github.com/user-attachments/assets/a06c7561-6f14-4176-a84d-8e21b96ba975)
+* Uh oh... the word "hostname" was copied instead of the actual hostname. Let's redo this.
+  * ![image](https://github.com/user-attachments/assets/008001b6-2a5e-49f7-aa45-b06ed66d39eb)
+* Commit
+  * ![image](https://github.com/user-attachments/assets/af2f9d75-0cd7-4467-a6ff-913a5e291dc0)
+
 
 ***
 **Reflection** <br></br>
