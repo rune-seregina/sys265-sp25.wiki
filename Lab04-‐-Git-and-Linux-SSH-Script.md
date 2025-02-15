@@ -50,7 +50,7 @@ x
 * `git status`
   * ![image](https://github.com/user-attachments/assets/2606e142-916f-41db-9095-d362fab46a98)
 * `git config user.email rune.seregina@mymail.champlain.edu`
-* `git conig user.name rune`
+* `git config user.name rune`
 * `git commit -m "added a readme`
 * **Personal Access Token**
 * Guide used: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token
@@ -82,6 +82,21 @@ x
 **Installing Git on CentOS (web01-rune):**
 * `sudo yum install git`
 * `git clone https://github.com/rune-seregina/sys265-sp25`
+* let's organize a bit and make a placeholder file for a new shell script.
+* `cd sys265-sp25`
+* `mkdir -p linux/{public-keys,centos7}`
+* `cd linux`
+* `vi centos7/secure-ssh.sh`
+  * ![image](https://github.com/user-attachments/assets/79155b16-7482-420c-937c-51d7ea16b1cd)
+* `chmod +x centos7/secure-ssh.sh`
+* publish:
+  * `git config user.email rune.seregina@mymail.champlain.edu`
+  * `git config user.name rune`
+  * `git add .`
+  * `git commit -m "added template secure-ssh.sh"`
+  * git push
+* ![image](https://github.com/user-attachments/assets/b39886a8-eea0-407e-ad21-2f594c32d81f)
+
 ***
 **Reflection** <br></br>
 x
