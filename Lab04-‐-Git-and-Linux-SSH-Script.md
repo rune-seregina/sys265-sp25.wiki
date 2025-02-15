@@ -110,6 +110,7 @@ x
 **Manual Creation: New User that Uses the RSA Private Key**
 * Synchronize docker01
   * `ssh rune@docker01-rune`
+  * `cd sys265-sp25`
   * `git pull`
 * Add user
   * `sudo useradd -m -d /home/sys265 -s /bin/bash sys265`
@@ -130,12 +131,54 @@ x
   * `ssh sys265@docker01-rune`
 ***
 **Script: New User that Uses the RSA Private Key**
+<br></br>
+```
+# secure-ssh.sh
+# author: rune
+# creates a new ssh user using $1 parameter
+# adds a public key from the local repo or curled from the remote repo
+# removes roots ability to ssh in
+
+# check if username is provided
+if [ $# -eq 0 ]; then
+	echo "Please provide a username."
+	exit 1
+fi
+
+username=$1
+
+# Run commands to create user and necessary directories
+sudo useradd -m -s /bin/bash $username
+sudo mkdir -p /home/$username/.ssh
+sudo cp ~/sys265-sp25/linux/public-keys/id_rsa.pub /home/$username/.ssh/authorized_keys
+sudo chmod 700 /home/$username/.ssh
+sudo chmod 600 /home/$username/.ssh/authorized_keys
+sudo chown -R $username:$username /home/$username/.ssh
+
+# disable root SSH (not necessary on Ubuntu)
+sudo sed -i 's/^PermitRootLogin yes/PermitRootLogin no/' /etc/ssh/sshd_config
+
+echo "User $username has been created with SSH access"
+echo " Root SSH login has been disabled"
+```
+<br></br>
 * ![image](https://github.com/user-attachments/assets/76bfa088-9862-4f5d-a49c-51249a0b2d0f)
 * ![image](https://github.com/user-attachments/assets/368d5918-60fd-4f94-9f87-58bf70dd44ce)
 * Looks good, lets commit changes to be able to move it over to docker01
   * `git add .`
   * `git commit -m "edited secure-ssh.sh"`
   * `git push`
+* `ssh rune@docker01-rune`
+* `cd sys2655-sp25`
+* `git pull`
+* `cd linux/centos7`
+* `./secure-ssh.sh testuser12`
+* `exit`
+* `ssh rune@web01-rune`
+* `ssh testuser12@docker01-rune`
+  * ![image](https://github.com/user-attachments/assets/a1f3cd84-4df8-4be6-9d68-52b18bf271c7)
+  * ![image](https://github.com/user-attachments/assets/984adc7b-4bcf-409a-8bf5-0e95fff23cde)
+
 ***
 **Reflection** <br></br>
 x
