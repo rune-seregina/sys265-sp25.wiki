@@ -8,6 +8,8 @@ Understanding and working with Git - gain familiarity with git on Ubuntu, CentOS
   * git status: displays a summary of which files have been changed according to the latest git add
   * git commit: creates a new commit of the current changes
   * git push: uploads local repository content to a remote repository 
+  * git checkout: updates files in the local tree to match the version in the index
+  * git pull:  updates a local repo with changes from a remote repo
 * .sh file: shell script file to be executed by a Unix shell
 *** 
 **Resources used:**
