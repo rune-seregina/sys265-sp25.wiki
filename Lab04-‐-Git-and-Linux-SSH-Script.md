@@ -96,7 +96,34 @@ x
   * `git commit -m "added template secure-ssh.sh"`
   * git push
 * ![image](https://github.com/user-attachments/assets/b39886a8-eea0-407e-ad21-2f594c32d81f)
-
+***
+**RSA Key Pair**
+* `cd ~/sys265-sp25/linux/public-keys`
+* `ssh-keygen -t rsa -C "sys265" (no passphrase)
+* cp ~/.ssh/id_rsa.pub .
+* publish
+  * `git add .`
+  * `git commit -m "public key"`
+  * git push
+* ![image](https://github.com/user-attachments/assets/9dc06662-84b2-46b1-9c46-d480faf8a92a)
+***
+**Manual Creation: New User that Uses the RSA Private Key**
+* Synchronize docker01
+  * `ssh rune@docker01-rune`
+  * `git pull`
+* Add user
+  * `sudo useradd -m -d /home/sys265 -s /bin/bash sys265`
+    * Explanation:
+  * `sudo mkdir /home/sys265/.ssh`
+    * Explanation:
+  * `sudo cp ~/sys265-sp25/linux/public-keys/id_rsa.pub /home/sys265/.ssh/authorized_keys`
+    * Explanation:
+  * `sudo chmod 700 /home/sys265/.ssh`
+    * Explanation:
+  * `sudo chmod 600 /home/sys265/.ssh/authorized_keys`
+    * Explanation:
+  * `sudo chown -R sys265:sys265 /home/sys265/.ssh`
+    * Explanation:
 ***
 **Reflection** <br></br>
 x
