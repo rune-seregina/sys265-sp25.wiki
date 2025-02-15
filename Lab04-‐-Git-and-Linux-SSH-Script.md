@@ -124,6 +124,13 @@ x
     * Explanation:
   * `sudo chown -R sys265:sys265 /home/sys265/.ssh`
     * Explanation:
+* Test Manual Configuration
+* ![image](https://github.com/user-attachments/assets/8e301dde-bc48-4201-a332-764a0e68497d)
+  * `ssh rune@web01-rune`
+  * `ssh sys265@docker01-rune`
+***
+**Script: New User that Uses the RSA Private Key**
+* 
 ***
 **Reflection** <br></br>
 x
