@@ -135,7 +135,7 @@ x
 * Looks good, lets commit changes to be able to move it over to docker01
   * `git add .`
   * `git commit -m "edited secure-ssh.sh"`
-  * git push
+  * `git push`
 ***
 **Reflection** <br></br>
 x
