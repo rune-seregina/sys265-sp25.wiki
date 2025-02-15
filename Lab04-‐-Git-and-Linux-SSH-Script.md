@@ -196,4 +196,3 @@ echo " Root SSH login has been disabled"
 ***
 **Reflection** <br></br>
 This was a very fun lab which was very appreciated in helping me learn the applications of Git which I previously did not understand. I also liked working with multiple operating systems that all were connected to the same repository. I can see the contents of this lab being very useful to me in the future.
-x
