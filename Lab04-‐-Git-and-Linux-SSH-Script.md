@@ -42,7 +42,7 @@ Understanding and working with Git - gain familiarity with git on Ubuntu, CentOS
 * **Basic Installation:**
 * `sudo apt-get install git`
 * `git --version`
-* `git clone https://github.com/rune-seregina/sys265-sp25
+* `git clone https://github.com/rune-seregina/sys265-sp25`
   * ![image](https://github.com/user-attachments/assets/b5c147a0-a198-4359-b026-387e952d11f8)
 * **Directory Structure**
 * `mkdir ~/sys265-sp25/docker01`
