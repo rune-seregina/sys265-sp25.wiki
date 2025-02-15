@@ -132,7 +132,10 @@ x
 **Script: New User that Uses the RSA Private Key**
 * ![image](https://github.com/user-attachments/assets/76bfa088-9862-4f5d-a49c-51249a0b2d0f)
 * ![image](https://github.com/user-attachments/assets/368d5918-60fd-4f94-9f87-58bf70dd44ce)
-
+* Looks good, lets commit changes to be able to move it over to docker01
+  * `git add .`
+  * `git commit -m "edited secure-ssh.sh"`
+  * git push
 ***
 **Reflection** <br></br>
 x
