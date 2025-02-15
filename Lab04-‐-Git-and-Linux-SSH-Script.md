@@ -103,13 +103,13 @@ Understanding and working with Git - gain familiarity with git on Ubuntu, CentOS
   * `git config user.name rune`
   * `git add .`
   * `git commit -m "added template secure-ssh.sh"`
-  * git push
+  * `git push`
 * ![image](https://github.com/user-attachments/assets/b39886a8-eea0-407e-ad21-2f594c32d81f)
 ***
 **RSA Key Pair**
 * `cd ~/sys265-sp25/linux/public-keys`
 * `ssh-keygen -t rsa -C "sys265" (no passphrase)
-* cp ~/.ssh/id_rsa.pub .
+* `cp ~/.ssh/id_rsa.pub .`
 * publish
   * `git add .`
   * `git commit -m "public key"`
