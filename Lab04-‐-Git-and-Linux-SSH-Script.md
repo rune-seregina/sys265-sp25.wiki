@@ -125,17 +125,18 @@ Understanding and working with Git - gain familiarity with git on Ubuntu, CentOS
   * `git pull`
 * Add user
   * `sudo useradd -m -d /home/sys265 -s /bin/bash sys265`
-    * Explanation:
+    * Explanation: creates a new user named "sys265" with a home directory and sets the user's login shell to bash (-m = make home directory if does not exist, -d = set home directory, -s = set login shell)
   * `sudo mkdir /home/sys265/.ssh`
-    * Explanation:
+    * Explanation: creates a .ssh directory within the new user's home directory
   * `sudo cp ~/sys265-sp25/linux/public-keys/id_rsa.pub /home/sys265/.ssh/authorized_keys`
-    * Explanation:
+    * Explanation: copies a public SSH key to the new user's file called authorized_keys, allowing for SSH access using key-based authentication
   * `sudo chmod 700 /home/sys265/.ssh`
-    * Explanation:
+    * Explanation: sets permissions of .ssh directory to rwx------, so only the owner has full access to the directory
   * `sudo chmod 600 /home/sys265/.ssh/authorized_keys`
-    * Explanation:
+    * Explanation: sets permissions of authorized_keys file to rw-------, restricting read and write access to only the owner and execute access to nobody
   * `sudo chown -R sys265:sys265 /home/sys265/.ssh`
-    * Explanation:
+    * Explanation: recusively (-R) changes ownership of the files and directories under the new user's .ssh directory to the new user
+  * All of these commands collectively create a new user account with SSH key-based authentication
 * Test Manual Configuration
 * ![image](https://github.com/user-attachments/assets/8e301dde-bc48-4201-a332-764a0e68497d)
   * `ssh rune@web01-rune`
