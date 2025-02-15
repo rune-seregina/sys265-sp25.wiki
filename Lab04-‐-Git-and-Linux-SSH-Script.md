@@ -187,7 +187,10 @@ echo " Root SSH login has been disabled"
 * `ssh testuser12@docker01-rune`
   * ![image](https://github.com/user-attachments/assets/a1f3cd84-4df8-4be6-9d68-52b18bf271c7)
   * ![image](https://github.com/user-attachments/assets/984adc7b-4bcf-409a-8bf5-0e95fff23cde)
-
+***
+**Troubleshooting**
+* No troubleshooting here!
 ***
 **Reflection** <br></br>
+This was a very fun lab which was very appreciated in helping me learn the applications of Git which I previously did not understand. I also liked working with multiple operating systems that all were connected to the same repository. I can see the contents of this lab being very useful to me in the future.
 x
