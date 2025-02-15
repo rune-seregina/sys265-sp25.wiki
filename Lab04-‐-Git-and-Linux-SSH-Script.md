@@ -130,7 +130,9 @@ x
   * `ssh sys265@docker01-rune`
 ***
 **Script: New User that Uses the RSA Private Key**
-* 
+* ![image](https://github.com/user-attachments/assets/76bfa088-9862-4f5d-a49c-51249a0b2d0f)
+* ![image](https://github.com/user-attachments/assets/368d5918-60fd-4f94-9f87-58bf70dd44ce)
+
 ***
 **Reflection** <br></br>
 x
