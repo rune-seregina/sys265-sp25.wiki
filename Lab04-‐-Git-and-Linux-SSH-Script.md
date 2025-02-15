@@ -1,12 +1,21 @@
 **Objective** <br></br>
-x
+Understanding and working with Git - gain familiarity with git on Ubuntu, CentOS, and Windows, how to clone repositories, commit and push, as well as pull files from Git, and creating a script to add new users with RSA key authentication & no password.
 ***
 **Vocab**
-* x
-***
+* Git: an open-source DevOps tool used for source code management, specifically for tracking changes in source code.
+  * git clone: clones a repository into a new directory, creating remote-tracking branches
+  * git add: updates index with the most current content, preparing for a commit
+  * git status: displays a summary of which files have been changed according to the latest git add
+  * git commit: creates a new commit of the current changes
+  * git push: uploads local repository content to a remote repository 
+* .sh file: shell script file to be executed by a Unix shell
+*** 
 **Resources used:**
 * SYS255 Labs: https://docs.google.com/document/d/1fGtUcwb7131nRH1fk4nGSGXXOA4GkZb4n1snCJmlGeU/edit?tab=t.0#heading=h.2ijma45asmp2
 * SYS265 Labs: https://docs.google.com/document/d/1549pq-JNdN6JLoh6C89aoi4PEQvcrqgThyiJgsuOAIE/edit?usp=sharing
+* https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token
+* Perplexity AI
+* https://git-scm.com/docs/
 ***
 **IP Assignments:**
 * WAN IP (synonymous with fw interface 1/em0): 10.0.17.117/24
@@ -104,7 +113,7 @@ x
 * publish
   * `git add .`
   * `git commit -m "public key"`
-  * git push
+  * `git push`
 * ![image](https://github.com/user-attachments/assets/9dc06662-84b2-46b1-9c46-d480faf8a92a)
 ***
 **Manual Creation: New User that Uses the RSA Private Key**
