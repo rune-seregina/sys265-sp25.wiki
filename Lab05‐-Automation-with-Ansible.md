@@ -71,10 +71,36 @@ deployer     ALL=(ALL)     NOPASSWD: ALL
   * `ssh-add -t 14400`
   * `ssh-copy-id deployer@ansible01-rune && ssh-copy-id deployer@ansible02-rune`
 ***
+**Webmin Playbook Installation (ansible02)**
+* `cd ~/ansible`
+* `ansible-galaxy install semuadmin -p roles/
+* `nano roles/webmin.yml`
+```
+---
+- name: webmin SYS265
+  hosts: webmin
+  become: true
+  vars:
+    install_utilities: false
+    firewald_enable: true
+  roles:
+  - semuadmin.webmin
+
+  tasks:
+  - name: add firewall rule
+    firewalld:
+      port: 10000/tcp
+      permanent: true
+      state: enabled
+```
+* `nano roles/webmin.yml
+* http://ansible02-rune.rune.local:10000
+***
 **Troubleshooting**
 * I used the useradd command to add the named sudo users and deployer users on controller, ansible01, and ansible02, which had some errors with not creating home directories for users. I bypassed this by using `mkdir /home/(user)` and `chown user:user /home/user`, but then I noticed the name was not showing up in the command line. I found this link:
 * https://askubuntu.com/questions/388440/why-is-there-no-name-showing-at-the-command-line
 * Following this link, I ran the following command for my accounts: `sudo chsh -s /bin/bash user`
+* The webmin playbook off Ansible Galaxy was configured to be for Debian and not Rocky Linux. I changed the configuration file located at ~/ansible/roles/semuadmin.webmin/tasks/webmin.yml to reflect the correct OS to fix this.
 ***
 **Reflection** <br></br>
 x
