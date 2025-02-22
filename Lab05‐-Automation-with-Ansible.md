@@ -57,6 +57,20 @@ x
   * `nmtui`
       * ![image](https://github.com/user-attachments/assets/00080701-6a12-4801-a9f5-e88ff9bfd3a6)
 ***
+**Elevation and SSH Without a Password**
+* On controller, ansible01, and ansible02:
+  * `cd /etc/sudoers.d`
+  * `vi sys265`
+```
+deployer     ALL=(ALL)     NOPASSWD: ALL
+```
+* On deployer@controller
+  * `ssh-keygen -t rsa -C sys265`
+    * Enter a passphrase (Password B)
+  * `eval $(ssh-agent)`
+  * `ssh-add -t 14400`
+  * `ssh-copy-id deployer@ansible01-rune && ssh-copy-id deployer@ansible02-rune`
+***
 **Troubleshooting**
 * I used the useradd command to add the named sudo users and deployer users on controller, ansible01, and ansible02, which had some errors with not creating home directories for users. I bypassed this by using `mkdir /home/(user)` and `chown user:user /home/user`, but then I noticed the name was not showing up in the command line. I found this link:
 * https://askubuntu.com/questions/388440/why-is-there-no-name-showing-at-the-command-line
