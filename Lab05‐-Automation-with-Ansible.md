@@ -40,10 +40,10 @@ x
 * Bye-bye web01, nmon01, and docker01!
 * Hello controller, ansible01, and ansible02
 * Controller:
-  * `sudo useradd rune`
+  * `sudo useradd -s rune`
   * `sudo passwd rune`
   * `sudo usermod -aG sudo rune`
-  * `sudo useradd deployer`
+  * `sudo useradd -s deployer`
   * `sudo passwd deployer`
   * `sudo usermod -aG sudo deployer`
   * `sudo hostnamectl set-hostname controller-rune
@@ -58,7 +58,9 @@ x
       * ![image](https://github.com/user-attachments/assets/00080701-6a12-4801-a9f5-e88ff9bfd3a6)
 ***
 **Troubleshooting**
-* No troubleshooting here!
+* I used the useradd command to add the named sudo users and deployer users on controller, ansible01, and ansible02, which had some errors with not creating home directories for users. I bypassed this by using `mkdir /home/(user)` and `chown user:user /home/user`, but then I noticed the name was not showing up in the command line. I found this link:
+* https://askubuntu.com/questions/388440/why-is-there-no-name-showing-at-the-command-line
+* Following this link, I ran the following command for my accounts: `sudo chsh -s /bin/bash user`
 ***
 **Reflection** <br></br>
 x
