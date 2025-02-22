@@ -33,6 +33,8 @@ x
 * rune@docker01: password A
 * rune@controller: password A
 * deployer@controller: password C
+* deployer@ansible01: password C
+* deployer@ansible02: password C
 ***
 **New Networking**
 * Bye-bye web01, nmon01, and docker01!
