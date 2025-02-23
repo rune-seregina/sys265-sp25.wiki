@@ -7,6 +7,7 @@ x
 **Resources used:**
 * SYS255 Labs: https://docs.google.com/document/d/1fGtUcwb7131nRH1fk4nGSGXXOA4GkZb4n1snCJmlGeU/edit?tab=t.0#heading=h.2ijma45asmp2
 * SYS265 Labs: https://docs.google.com/document/d/1549pq-JNdN6JLoh6C89aoi4PEQvcrqgThyiJgsuOAIE/edit?usp=sharing
+* Perplexity AI
 ***
 **IP Assignments:**
 * WAN IP (synonymous with fw interface 1/em0): 10.0.17.117/24
@@ -142,11 +143,18 @@ ansible02-rune
 * `ansible-playbook -i inventory.txt roles/apache.yml`
 * http://ansible01-rune
 ***
+**Getting MGMT01 Ready for Ansible**
+* `Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0`
+***
 **Troubleshooting**
 * I used the useradd command to add the named sudo users and deployer users on controller, ansible01, and ansible02, which had some errors with not creating home directories for users. I bypassed this by using `mkdir /home/(user)` and `chown user:user /home/user`, but then I noticed the name was not showing up in the command line. I found this link:
 * https://askubuntu.com/questions/388440/why-is-there-no-name-showing-at-the-command-line
 * Following this link, I ran the following command for my accounts: `sudo chsh -s /bin/bash user`
 * The webmin playbook off Ansible Galaxy was configured to be for Debian and not Rocky Linux. I changed the configuration file located at ~/ansible/roles/semuadmin.webmin/tasks/webmin.yml to reflect the correct OS to fix this.
+* I could not install the OpenSSH Server on mgmt01 with an error saying "Add-WindowsCapability : The service cannot be started, either because it is disabled or because it has no enabled devices associated with it." This turned out to be an issue with wuauserv, Microsoft's download/installation service, which was stopped. Here are the commands I ran to troubleshoot/fix this:
+  * `Get-Service wuauserv | Select-Object Name, Status, StartType (returned: Disabled)
+  * `Set-Service wuauserv -StartupType Automatic`
+  * `Start-Service wuauserv`
 ***
 **Reflection** <br></br>
 I personally did not working with Ansible, it was incredibly difficult to find compatible roles that actually worked (I must have tried 20...). Understanding the requirements and necessary syntax of the .yml file was also difficult. Overall, I am struggling with this topic more-so than other topics.
