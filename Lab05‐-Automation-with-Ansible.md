@@ -71,6 +71,28 @@ deployer     ALL=(ALL)     NOPASSWD: ALL
   * `ssh-add -t 14400`
   * `ssh-copy-id deployer@ansible01-rune && ssh-copy-id deployer@ansible02-rune`
 ***
+**Testing Ansible**
+* Creating directory structure
+  * `mkdir -p ansible/roles`
+  * `cd ansible`
+  * `echo ansible01-rune >> inventory.txt`
+  * `echo ansible-02-rune >> inventory.txt`
+  * cat inventory.txt
+* Testing Ansible commands
+  * ansible all -m ping -i inventory.txt
+  * ansible all -a id -i inventory.txt
+  * ansible -all -a hostname -i inventory.txt
+  * ansible all -a uptime -i inventory.txt
+  * ansible all -a "df -h" -i inventory.txt
+* Categorizing by type
+  * Make categories as follows
+```
+[apache]
+ansible01-rune
+[webmin]
+ansible02-rune
+```
+***
 **Webmin Playbook Installation (ansible02)**
 * `cd ~/ansible`
 * `ansible-galaxy install semuadmin -p roles/
@@ -93,8 +115,32 @@ deployer     ALL=(ALL)     NOPASSWD: ALL
       permanent: true
       state: enabled
 ```
-* `nano roles/webmin.yml
+* `nano roles/webmin.yml`
 * http://ansible02-rune.rune.local:10000
+***
+**Apache Server Configuration**
+* found role: https://galaxy.ansible.com/ui/standalone/roles/allanroque/deploy_apache_server/
+* `ansible-galaxy role install allanroque.deploy`
+* make sure ansible01-rune is in the "apache" category in inventory.txt
+* nano roles/apache.yml
+<br></br>
+```
+---
+- hosts: apache
+  become: true
+  roles:
+  - role: allanroque.deploy_apache_server
+
+  tasks:
+  - name: add firewall port http
+    firewalld:
+      port: 80/tcp
+      permanent: true
+      state: enabled
+```
+<br></br>
+* `ansible-playbook -i inventory.txt roles/apache.yml`
+* http://ansible01-rune
 ***
 **Troubleshooting**
 * I used the useradd command to add the named sudo users and deployer users on controller, ansible01, and ansible02, which had some errors with not creating home directories for users. I bypassed this by using `mkdir /home/(user)` and `chown user:user /home/user`, but then I noticed the name was not showing up in the command line. I found this link:
@@ -103,4 +149,4 @@ deployer     ALL=(ALL)     NOPASSWD: ALL
 * The webmin playbook off Ansible Galaxy was configured to be for Debian and not Rocky Linux. I changed the configuration file located at ~/ansible/roles/semuadmin.webmin/tasks/webmin.yml to reflect the correct OS to fix this.
 ***
 **Reflection** <br></br>
-x
+I personally did not working with Ansible, it was incredibly difficult to find compatible roles that actually worked (I must have tried 20...). Understanding the requirements and necessary syntax of the .yml file was also difficult. Overall, I am struggling with this topic more-so than other topics.
