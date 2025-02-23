@@ -190,24 +190,44 @@ wks01-rune
 * Create ~/ansible/roles/windows_software.yml
 ```
 ---
-- name: install windows applicationa
-  gather_facts: no
+- name: install windows applications
   hosts: windows
   tasks:
-  - name: install chocolatey
-    win_chocolatey:
-      name: chocolatey
-      state: present
+    - name: install chocolatey
+      win_chocolatey:
+        name: chocolatey
+        state: present
+      become: yes
+      become_user: Administrator@rune.local
 
-  - name: Install Firefox, 7zip, and Notepad
-    win_chocolatey:
-      name:
-      - firefox
-      - 7zip
-      - notepadplusplus
-      state: present
+    - name: Install Firefox, 7zip, and Notepad
+      win_chocolatey:
+        name:
+        - firefox
+        - 7zip
+        - notepadplusplus
+        state: present
+      become: yes
+      become_user: Administrator@rune.local
 ```
-* run `ansible-playbook -i inventory.txt roles/windows_software.yml --askpass`
+* add more windows:vars
+```
+[apache]
+ansible01-rune
+[webmin]
+ansible02-rune
+[windows]
+mgmt01-rune
+wks01-rune
+[windows:vars]
+ansible_connection=ssh
+ansible_shell_type=powershell
+ansible_ssh_common_args='-o StrictHostKeyChecking=no'
+ansible_become=yes
+ansible_become_method=runas
+ansible_become_user=Administrator@rune.local
+```
+* run `ansible-playbook -i inventory.txt roles/windows_software.yml -u Administrator@rune.local --askpass`
 ***
 **Troubleshooting**
 * I used the useradd command to add the named sudo users and deployer users on controller, ansible01, and ansible02, which had some errors with not creating home directories for users. I bypassed this by using `mkdir /home/(user)` and `chown user:user /home/user`, but then I noticed the name was not showing up in the command line. I found this link:
@@ -218,8 +238,15 @@ wks01-rune
   * `Get-Service wuauserv | Select-Object Name, Status, StartType (returned: Disabled)
   * `Set-Service wuauserv -StartupType Automatic`
   * `Start-Service wuauserv`
-* I had to
+* I had to try SO many things to get windows_software.yml to work properly on mgmt01 and wks01. First, I had to install chocolatey on both these machines (which returned an error where I had to install another software for this to work). After this I still get permissions errors when running the Ansible command for installs. I tried:
+  * Restarting sshd service (`Restart-Service sshd`)
+  * Checking Firewall Rule (`Get-NetFirewallRule -Name *OpenSSH-Server* | Select Name, Enabled`)
+  * adding more Windows Vars for inventory.txt including ansible_become methods
+  * Checking verbose ansible-playbook as well as checking Chocolatey logs for errors
+  * Checking file permissions for chocolatey (`(Get-Acl -Path "C:\ProgramData\chocolatey").Access | Format-Table IdentityReference,FileSystemRights,AccessControlType,IsInherited -AutoSize`)
+  * Deleting and reinstalling Chocolatey
+  * Using the Domain admin and not the named administrator account 
 ***
 **Reflection** <br></br>
-I personally did not working with Ansible, it was incredibly difficult to find compatible roles that actually worked (I must have tried 20...). Understanding the requirements and necessary syntax of the .yml file was also difficult. Overall, I am struggling with this topic more-so than other topics. Also, oh my god, what an absolute headache this was for Windows. I spent 12 hours and even then couldn't get things to work properly on Windows. Never again...
+I personally did not working with Ansible, it was incredibly difficult to find compatible roles that actually worked (I must have tried 20...). Understanding the requirements and necessary syntax of the .yml file was also difficult. Overall, I am struggling with this topic more-so than other topics. Also, oh my god, what an absolute headache this was for Windows. I spent 12 hours and barely maneged to get things to work properly on Windows. Never again...
 * ![image](https://github.com/user-attachments/assets/52b7bfc8-a688-4cf2-b930-5594acf36453)
