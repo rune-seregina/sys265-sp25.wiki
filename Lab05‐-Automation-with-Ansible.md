@@ -144,7 +144,34 @@ ansible02-rune
 * http://ansible01-rune
 ***
 **Getting MGMT01 Ready for Ansible**
-* `Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0`
+* OpenSSH Server
+  * `Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0`
+  * `Start-Service sshd`
+  * `Set-Service -Name sshd StartupType 'Automatic'`
+  * `Set-ItemProperty "HKLM:\Software\Microsoft\Powershell\1\ShellIds" -Name ConsolePrompting -Value $true`
+  * `New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -PropertyType String -Force`
+* SSH from controller01
+  * syntax: ssh user@domain@hostname
+  * ssh rune.seregina-adm@rune.local@mgmt01-rune
+* Add mgmt01-rune to inventory.txt
+  * `ssh rune@controller-rune`
+  * `sudo su - deployer`
+  * `cd ~/ansible`
+  * `nano inventory.txt`
+```
+[apache]
+ansible01-rune
+[webmin]
+ansible02-rune
+[windows]
+mgmt01-rune
+[windows:vars]
+ansible_connection=ssh
+ansible_shell_type=powershell
+ansible_user=rune.seregina@rune.local
+ansible_ssh_common_args='-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null
+```
+* ansible windows -i inventory.txt -m win_ping -u rune.seregina-adm@rune.local --askpass
 ***
 **Troubleshooting**
 * I used the useradd command to add the named sudo users and deployer users on controller, ansible01, and ansible02, which had some errors with not creating home directories for users. I bypassed this by using `mkdir /home/(user)` and `chown user:user /home/user`, but then I noticed the name was not showing up in the command line. I found this link:
@@ -155,6 +182,7 @@ ansible02-rune
   * `Get-Service wuauserv | Select-Object Name, Status, StartType (returned: Disabled)
   * `Set-Service wuauserv -StartupType Automatic`
   * `Start-Service wuauserv`
+* The ansible windows command did not work until I added a few more windows:vars lines to inventory.txt
 ***
 **Reflection** <br></br>
 I personally did not working with Ansible, it was incredibly difficult to find compatible roles that actually worked (I must have tried 20...). Understanding the requirements and necessary syntax of the .yml file was also difficult. Overall, I am struggling with this topic more-so than other topics.
