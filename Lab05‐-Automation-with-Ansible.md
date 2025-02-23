@@ -173,6 +173,42 @@ ansible_ssh_common_args='-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/
 ```
 * ansible windows -i inventory.txt -m win_ping -u rune.seregina-adm@rune.local --askpass
 ***
+**Get wks01 Ready for Ansible
+* Repeat OpenSSL installation on wks01
+  * additionally, add firewall rules to allow ICMPv4 (pings) and allow SSH
+  * ![image](https://github.com/user-attachments/assets/59877c4e-5de7-4a81-9e58-cceca98c5d50)
+  * ![image](https://github.com/user-attachments/assets/7186657c-b7a1-4b18-a7f4-f733a8f1adfa)
+* Add wks01 to Windows category in inventory.txt
+```
+[windows]
+mgmt01-rune
+wks01-rune
+```
+***
+**Installing Windows Software**
+* Install Chocolatey on mgmt01 and wks01 using this guide: https://chocolatey.org/install
+* Create ~/ansible/roles/windows_software.yml
+```
+---
+- name: install windows applicationa
+  gather_facts: no
+  hosts: windows
+  tasks:
+  - name: install chocolatey
+    win_chocolatey:
+      name: chocolatey
+      state: present
+
+  - name: Install Firefox, 7zip, and Notepad
+    win_chocolatey:
+      name:
+      - firefox
+      - 7zip
+      - notepadplusplus
+      state: present
+```
+* run `ansible-playbook -i inventory.txt roles/windows_software.yml --askpass`
+***
 **Troubleshooting**
 * I used the useradd command to add the named sudo users and deployer users on controller, ansible01, and ansible02, which had some errors with not creating home directories for users. I bypassed this by using `mkdir /home/(user)` and `chown user:user /home/user`, but then I noticed the name was not showing up in the command line. I found this link:
 * https://askubuntu.com/questions/388440/why-is-there-no-name-showing-at-the-command-line
@@ -182,7 +218,8 @@ ansible_ssh_common_args='-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/
   * `Get-Service wuauserv | Select-Object Name, Status, StartType (returned: Disabled)
   * `Set-Service wuauserv -StartupType Automatic`
   * `Start-Service wuauserv`
-* The ansible windows command did not work until I added a few more windows:vars lines to inventory.txt
+* I had to
 ***
 **Reflection** <br></br>
-I personally did not working with Ansible, it was incredibly difficult to find compatible roles that actually worked (I must have tried 20...). Understanding the requirements and necessary syntax of the .yml file was also difficult. Overall, I am struggling with this topic more-so than other topics.
+I personally did not working with Ansible, it was incredibly difficult to find compatible roles that actually worked (I must have tried 20...). Understanding the requirements and necessary syntax of the .yml file was also difficult. Overall, I am struggling with this topic more-so than other topics. Also, oh my god, what an absolute headache this was for Windows. I spent 12 hours and even then couldn't get things to work properly on Windows. Never again...
+* ![image](https://github.com/user-attachments/assets/52b7bfc8-a688-4cf2-b930-5594acf36453)
