@@ -57,6 +57,9 @@ x
   * `sudo usermod -aG wheel deployer`
   * `nmtui`
       * ![image](https://github.com/user-attachments/assets/00080701-6a12-4801-a9f5-e88ff9bfd3a6)
+* Testing:
+  * ![image](https://github.com/user-attachments/assets/4c12a90a-df79-4e1d-a7d9-11895b06ed38)
+  * ![image](https://github.com/user-attachments/assets/06cb051d-bcd1-44bd-9645-b3565655fb50)
 ***
 **Elevation and SSH Without a Password**
 * On controller, ansible01, and ansible02:
@@ -71,8 +74,11 @@ deployer     ALL=(ALL)     NOPASSWD: ALL
   * `eval $(ssh-agent)`
   * `ssh-add -t 14400`
   * `ssh-copy-id deployer@ansible01-rune && ssh-copy-id deployer@ansible02-rune`
+  * ![image](https://github.com/user-attachments/assets/87b58b37-78cb-4921-9dc9-681ad30c4116)
 ***
 **Testing Ansible**
+* Install Ansible 
+  * `sudo apt install ansible sshpass python3-paramiko`
 * Creating directory structure
   * `mkdir -p ansible/roles`
   * `cd ansible`
@@ -85,6 +91,8 @@ deployer     ALL=(ALL)     NOPASSWD: ALL
   * ansible -all -a hostname -i inventory.txt
   * ansible all -a uptime -i inventory.txt
   * ansible all -a "df -h" -i inventory.txt
+  * ![image](https://github.com/user-attachments/assets/dc83ff75-b607-485d-9156-4e5756fbcdb8)
+
 * Categorizing by type
   * Make categories as follows
 ```
@@ -118,13 +126,14 @@ ansible02-rune
 ```
 * `nano roles/webmin.yml`
 * http://ansible02-rune.rune.local:10000
+* ![image](https://github.com/user-attachments/assets/66ce344c-5597-46be-b0fe-f009fcda5d77)
+
 ***
 **Apache Server Configuration**
 * found role: https://galaxy.ansible.com/ui/standalone/roles/allanroque/deploy_apache_server/
 * `ansible-galaxy role install allanroque.deploy`
 * make sure ansible01-rune is in the "apache" category in inventory.txt
 * nano roles/apache.yml
-<br></br>
 ```
 ---
 - hosts: apache
@@ -139,9 +148,9 @@ ansible02-rune
       permanent: true
       state: enabled
 ```
-<br></br>
 * `ansible-playbook -i inventory.txt roles/apache.yml`
 * http://ansible01-rune
+* ![image](https://github.com/user-attachments/assets/f40413eb-2727-4955-96df-4d923bb24887)
 ***
 **Getting MGMT01 Ready for Ansible**
 * OpenSSH Server
@@ -153,6 +162,8 @@ ansible02-rune
 * SSH from controller01
   * syntax: ssh user@domain@hostname
   * ssh rune.seregina-adm@rune.local@mgmt01-rune
+  * ![image](https://github.com/user-attachments/assets/62986821-81e5-40d2-ada1-7737274e3333)
+
 * Add mgmt01-rune to inventory.txt
   * `ssh rune@controller-rune`
   * `sudo su - deployer`
@@ -173,12 +184,15 @@ ansible_ssh_common_args='-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/
 ```
 * ansible windows -i inventory.txt -m win_ping -u rune.seregina-adm@rune.local --askpass
 ***
-**Get wks01 Ready for Ansible
+**Get wks01 Ready for Ansible**
 * Repeat OpenSSL installation on wks01
   * additionally, add firewall rules to allow ICMPv4 (pings) and allow SSH
   * ![image](https://github.com/user-attachments/assets/59877c4e-5de7-4a81-9e58-cceca98c5d50)
   * ![image](https://github.com/user-attachments/assets/7186657c-b7a1-4b18-a7f4-f733a8f1adfa)
 * Add wks01 to Windows category in inventory.txt
+* Test win_ping again
+  * ![image](https://github.com/user-attachments/assets/b1e9bacc-4137-45af-916c-f0eda95eae3e)
+
 ```
 [windows]
 mgmt01-rune
@@ -228,6 +242,10 @@ ansible_become_method=runas
 ansible_become_user=Administrator@rune.local
 ```
 * run `ansible-playbook -i inventory.txt roles/windows_software.yml -u Administrator@rune.local --askpass`
+***
+**View Chocolatey Installs**
+* ![image](https://github.com/user-attachments/assets/829c9479-3f10-47fb-a360-5037e4b4f910)
+
 ***
 **Troubleshooting**
 * I used the useradd command to add the named sudo users and deployer users on controller, ansible01, and ansible02, which had some errors with not creating home directories for users. I bypassed this by using `mkdir /home/(user)` and `chown user:user /home/user`, but then I noticed the name was not showing up in the command line. I found this link:
