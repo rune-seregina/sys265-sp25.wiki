@@ -1,8 +1,15 @@
 **Objective** <br></br>
-x
+In this lab I learned to work with Ansible, a software for IT management and automation. To do so, I deployed 3 new machines, controller (Ubuntu), and Ansible 1 and Ansible 2 which each ran their own web service configured through Ansible. I also played with more SSH/RSA configurations such as passwordless sudo elevation and OpenSSH.
 ***
 **Vocab**
-* x
+* Ansible: An open-source automation software for configuring systems, deploying applications, and managing configurations
+  * Ansible Playbook: a file that contains a set of instructions for automating tasks on remote hosts
+  * .yml files are used for writing configuration files
+* Deployer:a dedicated user account with the necessary permissions to initiate the process of deploying software applications or updates to a server or network
+* suduoers & sudoers.d: controls which users have the ability to execute commands with root privileges (superuser access) using the "sudo" command .d allows for configurations to be made to sudoers without directly editing the file
+* Webmin: web based tool for managing unix servers
+* OpenSSH: open-source version of SSH for cross-platform management
+* Chocolatey: software for software management automation
 *** 
 **Resources used:**
 * SYS255 Labs: https://docs.google.com/document/d/1fGtUcwb7131nRH1fk4nGSGXXOA4GkZb4n1snCJmlGeU/edit?tab=t.0#heading=h.2ijma45asmp2
@@ -47,7 +54,7 @@ x
   * `sudo useradd -s deployer`
   * `sudo passwd deployer`
   * `sudo usermod -aG sudo deployer`
-  * `sudo hostnamectl set-hostname controller-rune
+  * `sudo hostnamectl set-hostname controller-rune`
   * `sudo vi /etc/netplan/00-installer-config.yaml`
   * ![image](https://github.com/user-attachments/assets/e29402aa-9605-4e66-9a81-68d19bad0c65)
   * `sudo netplan apply`
@@ -84,15 +91,14 @@ deployer     ALL=(ALL)     NOPASSWD: ALL
   * `cd ansible`
   * `echo ansible01-rune >> inventory.txt`
   * `echo ansible-02-rune >> inventory.txt`
-  * cat inventory.txt
+  * `cat inventory.txt`
 * Testing Ansible commands
-  * ansible all -m ping -i inventory.txt
-  * ansible all -a id -i inventory.txt
-  * ansible -all -a hostname -i inventory.txt
-  * ansible all -a uptime -i inventory.txt
-  * ansible all -a "df -h" -i inventory.txt
+  * `ansible all -m ping -i inventory.txt`
+  * `ansible all -a id -i inventory.txt`
+  * `ansible -all -a hostname -i inventory.txt`
+  * `ansible all -a uptime -i inventory.txt`
+  * `ansible all -a "df -h" -i inventory.txt`
   * ![image](https://github.com/user-attachments/assets/dc83ff75-b607-485d-9156-4e5756fbcdb8)
-
 * Categorizing by type
   * Make categories as follows
 ```
@@ -104,7 +110,7 @@ ansible02-rune
 ***
 **Webmin Playbook Installation (ansible02)**
 * `cd ~/ansible`
-* `ansible-galaxy install semuadmin -p roles/
+* `ansible-galaxy install semuadmin -p roles/`
 * `nano roles/webmin.yml`
 ```
 ---
@@ -133,7 +139,7 @@ ansible02-rune
 * found role: https://galaxy.ansible.com/ui/standalone/roles/allanroque/deploy_apache_server/
 * `ansible-galaxy role install allanroque.deploy`
 * make sure ansible01-rune is in the "apache" category in inventory.txt
-* nano roles/apache.yml
+* `nano roles/apache.yml`
 ```
 ---
 - hosts: apache
@@ -161,9 +167,8 @@ ansible02-rune
   * `New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -PropertyType String -Force`
 * SSH from controller01
   * syntax: ssh user@domain@hostname
-  * ssh rune.seregina-adm@rune.local@mgmt01-rune
+  * `ssh rune.seregina-adm@rune.local@mgmt01-rune`
   * ![image](https://github.com/user-attachments/assets/62986821-81e5-40d2-ada1-7737274e3333)
-
 * Add mgmt01-rune to inventory.txt
   * `ssh rune@controller-rune`
   * `sudo su - deployer`
@@ -182,17 +187,16 @@ ansible_shell_type=powershell
 ansible_user=rune.seregina@rune.local
 ansible_ssh_common_args='-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null
 ```
-* ansible windows -i inventory.txt -m win_ping -u rune.seregina-adm@rune.local --askpass
+* `ansible windows -i inventory.txt -m win_ping -u rune.seregina-adm@rune.local --askpass`
 ***
 **Get wks01 Ready for Ansible**
-* Repeat OpenSSL installation on wks01
+* Repeat OpenSSH installation on wks01
   * additionally, add firewall rules to allow ICMPv4 (pings) and allow SSH
   * ![image](https://github.com/user-attachments/assets/59877c4e-5de7-4a81-9e58-cceca98c5d50)
   * ![image](https://github.com/user-attachments/assets/7186657c-b7a1-4b18-a7f4-f733a8f1adfa)
 * Add wks01 to Windows category in inventory.txt
 * Test win_ping again
   * ![image](https://github.com/user-attachments/assets/b1e9bacc-4137-45af-916c-f0eda95eae3e)
-
 ```
 [windows]
 mgmt01-rune
@@ -245,7 +249,6 @@ ansible_become_user=Administrator@rune.local
 ***
 **View Chocolatey Installs**
 * ![image](https://github.com/user-attachments/assets/829c9479-3f10-47fb-a360-5037e4b4f910)
-
 ***
 **Troubleshooting**
 * I used the useradd command to add the named sudo users and deployer users on controller, ansible01, and ansible02, which had some errors with not creating home directories for users. I bypassed this by using `mkdir /home/(user)` and `chown user:user /home/user`, but then I noticed the name was not showing up in the command line. I found this link:
