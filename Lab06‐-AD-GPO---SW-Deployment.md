@@ -52,6 +52,9 @@ x
 * Delete Test OU
   * `Remove-ADOrganizationalUnit -Identity "OU=Test OU,DC=rune,DC=local" -Confirm:$false`
 ***
+**Deploying Putty Software via GPO**
+* On mgmt01 and ad01: Server Manager > Manage > Select Roles and Features > Features > Remote Server Administration Tools > Role Administration Tools > File Services Tools > File Server Resource Manager Tools
+***
 **Troubleshooting**
 * x
 ***
