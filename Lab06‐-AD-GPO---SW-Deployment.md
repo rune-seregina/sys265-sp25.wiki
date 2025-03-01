@@ -62,7 +62,7 @@ x
 * set GPO perms: 
   * first, a security group under the GPO needs to be set. I created a new group under Software Deploy called Software Deploy Access and added 
   * ![{098DA776-1B6F-44B7-9594-86EA1E7C9A44}](https://github.com/user-attachments/assets/e31b34c6-fb6e-42a5-95ec-cd6c945895dc)
-  * Software Properties > Permissions > Customize Permissions > Share > "Allow Everyone" to "Allow Software Deploy Access"
+  * Software Properties > Permissions > Customize Permissions > Share > "Allow Everyone" to "Allow Software Deploy Access" (also add: mgmt01-rune, Administrator)
   * ![{EFEF4F8C-AE03-4105-BD0A-B07E02C5B20D}](https://github.com/user-attachments/assets/a3fb5930-a919-4665-8bf0-525728a30645)
   * Now the share can be accessed from rune.seregina@wks01-rune by visiting \\mgmt01\Shares\Software!
 * Creating a GPO: visit Group Policy Management (from start)
@@ -71,10 +71,19 @@ x
   * Edit Deploy SW: Computer Configuration > Software Settings > Software Installation (right-click) > New Package > Select PUtty installer > Assigned
   * `gpupdate /force` on wks01
 * View this change on event viewer
-  * Launch Event Viewer > Windows Logs > System > Filter Current Logs >
+  * Launch Event Viewer > Windows Logs > System > Filter Current Logs > Find "The install of application PuTTY release 0.83 (64-bit) from policy Deploy SW succeeded” on WKS01 from source Application Management Group Policy (eg. Filter last hour + information, sort by name), then filter by event ID to only have that one show
+  * ![{33B59E88-B6F4-4BBA-BFE3-9BDCFF136872}](https://github.com/user-attachments/assets/f2989c09-0bb3-4c16-a66d-fd5185b9086a)
+* View this change on PowerShell
+```
+Get-WinEvent -FilterHashtable @{
+>> LogName='System';
+>> ProviderName='Application Management Group Policy';
+>> ID=302
+} | Where-Object { $_.Message -like "*PuTTY release 0.83 (64-bit)*" -and $_.Message -like "*Deploy SW*" } | Select-Object -First 1 | Format-List
 ***
 **Troubleshooting**
 * My password for RUNE\Administrator expired, but this was not clear to me because I was getting a lot of nondescript errors when attempting to make changes to ad01 and mgmt01from mgmt01. Luckily this was an easy fix, as I was prompted to change my password upon logging in to ad01. 
+* In order for the PuTTY software to be properly installed on wks01, I gave mgmt01 and RUNE\Administrator permissions to view the share so that wks01 could access the software directly from the share.
 ***
 **Reflection** <br></br>
 x
