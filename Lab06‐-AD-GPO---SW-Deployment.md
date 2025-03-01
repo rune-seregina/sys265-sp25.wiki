@@ -80,6 +80,7 @@ Get-WinEvent -FilterHashtable @{
 >> ProviderName='Application Management Group Policy';
 >> ID=302
 } | Where-Object { $_.Message -like "*PuTTY release 0.83 (64-bit)*" -and $_.Message -like "*Deploy SW*" } | Select-Object -First 1 | Format-List
+```
 ***
 **Troubleshooting**
 * My password for RUNE\Administrator expired, but this was not clear to me because I was getting a lot of nondescript errors when attempting to make changes to ad01 and mgmt01from mgmt01. Luckily this was an easy fix, as I was prompted to change my password upon logging in to ad01. 
