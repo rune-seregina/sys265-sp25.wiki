@@ -1,8 +1,10 @@
 **Objective** <br></br>
-x
+In this lab, I set out to create an OU and a GPO within my domain, and use this to deploy software.
 ***
 **Vocab**
-* x
+* OU: Organizational Unit- container objects in Active Directory that allows management of network resources (users, computers, and other objects)
+* Group Policy: provides centralized, policy-based approach to system management that can be applied at different AD container levels, such as domains, sites or organizational units (OUs)
+  * Group Policy Object (GPO): describes one specific set of rules or settings to control how Windows systems and applications behave
 *** 
 **Resources used:**
 * SYS255 Labs: https://docs.google.com/document/d/1fGtUcwb7131nRH1fk4nGSGXXOA4GkZb4n1snCJmlGeU/edit?tab=t.0#heading=h.2ijma45asmp2
@@ -87,4 +89,4 @@ Get-WinEvent -FilterHashtable @{
 * In order for the PuTTY software to be properly installed on wks01, I gave mgmt01 and RUNE\Administrator permissions to view the share so that wks01 could access the software directly from the share.
 ***
 **Reflection** <br></br>
-x
+Pretty straightforward lab, but a good review for OU's and GPO! Also was fun being able to deploy software remotely, a good skill to have.
