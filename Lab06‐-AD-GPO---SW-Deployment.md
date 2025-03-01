@@ -37,6 +37,21 @@ x
 * deployer@ansible01: password C
 * deployer@ansible02: password C
 ***
+**Preparing Test OU**
+* Through Server Manager: mgmt01 > Server Manager > ad01 > Active Directory Users and Computers > rune.local > New Object > Organizational Unit > Group Name = Test OU
+* Through PS on ad01 from mgmt01: `Enter-PSSession ad01-rune`
+* Make new OU "Software Deploy":
+  * `New-ADOrganizationalUnit -Name "Software Deploy" -Path "DC=rune,DC=local"
+* Add wks01 to Software Deploy
+  * `Move-ADObject -Identity "CN=WKS01,CN=Computers,DC=rune,DC=local" -TargetPath "OU=Software Deploy,DC=rune,DC=local"`
+* Add regular named user(s) to Software Deploy
+  * `Move-ADObject -Identity "CN=Rune Seregina,CN=Users,DC=rune,DC=local" -TargetPath "OU=Software Deploy,DC=rune,DC=local"
+* `Move-ADObject -Identity "CN=Rune Seregina1,CN=Users,DC=rune,DC=local" -TargetPath "OU=Software Deploy,DC=rune,DC=local"
+* Turn accidental OU deletion protection off for Test OU
+  * `Set-ADOrganizationalUnit -Identity "OU=Test OU,DC=rune,DC=local" -ProtectedFromAccidentalDeletion $false`
+* Delete Test OU
+  * `Remove-ADOrganizationalUnit -Identity "OU=Test OU,DC=rune,DC=local" -Confirm:$false`
+***
 **Troubleshooting**
 * x
 ***
