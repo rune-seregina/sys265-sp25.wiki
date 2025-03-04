@@ -1,6 +1,21 @@
 **Objective** <br></br>
 In this lab, I set out to create an OU and a GPO within my domain, and use this to deploy software.
 ***
+**Table of Contents**
+* Intro
+  * [Vocab](#vocab)
+  * [Resources Used](#resources-used)
+  * [IP Assignments](#ip-assignments)
+  * [Accounts](#accounts)
+
+* Technical Content
+  * [Preparing Test OU](#preparing-test-ou)
+  * [Deploying PuTTY Software via GPO](#deploying-putty-software-via-gpo)
+
+* Conclusion
+  * [Troubleshooting](#troubleshooting)
+  * [Reflection](#reflection)
+***
 #### **Vocab**
 * OU: Organizational Unit- container objects in Active Directory that allows management of network resources (users, computers, and other objects)
 * Group Policy: provides centralized, policy-based approach to system management that can be applied at different AD container levels, such as domains, sites or organizational units (OUs)
