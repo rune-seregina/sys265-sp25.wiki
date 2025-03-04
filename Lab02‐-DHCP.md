@@ -1,14 +1,14 @@
 **Objective** <br></br>
 Configure ad01 to be a DHCP server and configure wks01 to receive DHCP services from ad01.
 ***
-**Resources used:**
+#### **Resources used:**
 * SYS255 Labs: https://docs.google.com/document/d/1fGtUcwb7131nRH1fk4nGSGXXOA4GkZb4n1snCJmlGeU/edit#heading=h.23gysb7e448l <br></br>
 * SYS265 Labs: https://docs.google.com/document/d/1549pq-JNdN6JLoh6C89aoi4PEQvcrqgThyiJgsuOAIE/edit?usp=sharing
 * https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/quickstart-install-configure-dhcp-server?tabs=powershell
 * https://learn.microsoft.com/en-us/powershell/module/?view=windowsserver2025-ps
 * Perplexity AI
 ***
-**IP Assignments:**
+#### **IP Assignments:**
 * WAN IP (synonymous with fw interface 1/em0): 10.0.17.117/24
 * LAN IP (synonymous with fw interface 2/em1): 10.0.5.2/24
 * Upstream Gateway: 10.0.17.2/24
@@ -19,7 +19,7 @@ Configure ad01 to be a DHCP server and configure wks01 to receive DHCP services 
 * web01-rune ip: 10.0.5.150/24 (or as configured by DHCP)
 * nmon01-rune ip: 10.0.5.11
 ***
-**Accounts:**
+#### **Accounts:**
 * rune.seregina-loc: password A (local admin. wks01)
 * RUNE\Administrator: password A (domain admin)
 * rune.seregina & rune.seregina1: password A (domain named users)
@@ -27,7 +27,7 @@ Configure ad01 to be a DHCP server and configure wks01 to receive DHCP services 
 * rune@nmon01: password A (nmon01 sudo user)
 * rune@web01: password A (web01 sudo user)
 ***
-**Adding DHCP Server on AD01**
+#### **Adding DHCP Server on AD01**
 * Server Manager on mgmt01 > ad01 > Add Roles and Features > Server Roles > DHCP Server > Features > DHCP Server Tools > Install 
   * ![image](https://github.com/user-attachments/assets/8bea6071-cb9b-4889-881a-7e12f3d83ed4)
   * ![image](https://github.com/user-attachments/assets/8beaf6ad-52d4-4925-be3c-91ceb77f5a72)
@@ -35,7 +35,7 @@ Configure ad01 to be a DHCP server and configure wks01 to receive DHCP services 
   * ![image](https://github.com/user-attachments/assets/27d06eb3-cff9-41f5-8b4c-b07b76dd88b2)
   * Authorize using domain administrator
 ***
-**Installing DHCP Features on AD01**
+#### **Installing DHCP Features on AD01**
 * Invoke remote PowerShell to ad01 from mgmt01
   * Enter-PSSession ad01-rune
   * Install-WindowsFeature DHCP -IncludeManagementTools
@@ -46,7 +46,7 @@ Configure ad01 to be a DHCP server and configure wks01 to receive DHCP services 
       * Retrieves the list of authorized computers that run the DHCP server service from Active Directory
     * ![image](https://github.com/user-attachments/assets/1ca8de8a-8cca-4756-8e21-f74e74cbf9ad)
 ***
-**Configuring DHCP**
+#### **Configuring DHCP**
 * Open DHCP Manager
   * ![image](https://github.com/user-attachments/assets/b5c31c6a-0389-4d8e-849c-456b3b227ada)
 * ad01 > IPv4 > New Scope
@@ -69,12 +69,12 @@ Configure ad01 to be a DHCP server and configure wks01 to receive DHCP services 
     *  returns the IPv4 scope configuration of the specified scopes, such as all that run on a certain computer (ad01-rune). The command returned the scope I had created named "Rune's Network Scope".
   * ![image](https://github.com/user-attachments/assets/983c56cc-d1b8-46b7-88ff-d855af267757)
 ***
-**Configuring wks01**
+#### **Configuring wks01**
 * Log in as named domain admin account (rune.seregina-adm)
 * Network Connections > Ethernet0 > Properties > IPv4 > Obtain IP address automatically
   * ![image](https://github.com/user-attachments/assets/c5abb49f-e798-455a-a15e-a836963ef946)
 ***
-**dhcp_check.ps1***
+#### **dhcp_check.ps1***
 * This is a PowerShell script I created that displays some relevant data elements related to DHCP for the given computer. I included the domain named user (full name and username), IPv4 address, DHCP server address, the default gateway address, and the DNS server's address.
 * Creating a PowerShell script is easiest in NotePad. I did this by typing my cmdlets into NP, then saving the files as a ".ps1" file in the "All Files" category.
 * To execute a PS script, the following command needs to be run to set the execution policy to allow users to run scripts:
@@ -93,9 +93,9 @@ Configure ad01 to be a DHCP server and configure wks01 to receive DHCP services 
   * $dnsServer calls on $netConfig and obtains the DNS server of that network adapter
   * Write-Host is used to display all the variables and other text to create an organized way of displaying the results of the script.
 *** 
-**Troubleshooting**
+#### **Troubleshooting**
 * It took a while for wks01's network adapter to update to use DHCP instead of the manual IP configuration. I reset the entire machine multiple times and re-configured before realizing it was just a time issue, so I let it sit for 5 minutes and my IP address switched over to DHCP.
 * When making dhcp_check.ps1, I found that one cmdlet (Get-ADUser) I found and wanted to include was not automatically installed on my PowerShell. I ran the command "Get-WindowsCapability -Online | Where-Object {$_.Name -like "*ActiveDirectory.DS-LDS*" | Add-Windows-Capability -Online" 
 ***
-**Reflection** <br></br>
+#### **Reflection** <br></br>
 This lab was a good refresh on how to configure DHCP using a Windows Machine. I also appreciated the exercise in PowerShell scripting since I want to have more familiarity with cmdlets and I got to learn and get familiar with them.
