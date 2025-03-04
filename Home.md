@@ -10,7 +10,7 @@ This project-oriented course focuses on the tasks and issues involved in the adm
 * [Network Management Project](https://docs.google.com/document/d/1-gxKYlZOGGm8Tt-TaOZvjBIqzs4Bk_ZepdnbsVw7J9s/edit?usp=sharing) <br></br>
 
 [Lab02‐ DHCP](https://github.com/rune-seregina/sys265-sp25/wiki/Lab02%E2%80%90-DHCP) <br></br>
-[Lab03‐ Docker](https://github.com/rune-seregina/sys265-sp25/wiki/Lab03-%E2%80%90-Docker) <br></br>
+[Lab03‐ Docker](https://github.com/rune-seregina/sys265-sp25/wiki/Lab03%E2%80%90-Docker) <br></br>
 * [Docker Project](https://github.com/rune-seregina/sys265-sp25/wiki/Docker-Project) <br></br>
 
 [Lab04‐ Git and Linux SSH Script](https://github.com/rune-seregina/sys265-sp25/wiki/Lab04-%E2%80%90-Git-and-Linux-SSH-Script) <br></br>
