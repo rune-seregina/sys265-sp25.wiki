@@ -1,6 +1,25 @@
 **Objective** <br></br>
 Understanding and working with Git - gain familiarity with git on Ubuntu, CentOS, and Windows, how to clone repositories, commit and push, as well as pull files from Git, and creating a script to add new users with RSA key authentication & no password.
 ***
+**Table of Contents**
+* Intro
+  * [Vocab](#vocab)
+  * [Resources Used](#resources-used)
+  * [IP Assignments](#ip-assignments)
+  * [Accounts](#accounts)
+
+* Technical Content
+  * [Installing Git on Ubuntu (docker01)](#installing-git-on-ubuntu-docker01)
+  * [Installing Git on Windows (mgmt01)](#installing-git-on-windows-mgmt01)
+  * [Installing Git on CentOS (web01)](##installing-git-on-centos-web01-rune)
+  * [RSA Key Pair](#rsa-key-pair)
+  * [Manual Creation: New User that Uses the RSA Private Key](#manual-creation-new-user-that-uses-the-rsa-private-key)
+  * [Script: New User that Uses the RSA Private Key](#script-new-user-that-uses-the-rsa-private-key)
+
+* Conclusion
+  * [Troubleshooting](#troubleshooting)
+  * [Reflection](#reflection)
+***
 #### **Vocab**
 * Git: an open-source DevOps tool used for source code management, specifically for tracking changes in source code.
   * git clone: clones a repository into a new directory, creating remote-tracking branches
