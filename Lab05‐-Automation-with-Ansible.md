@@ -9,7 +9,7 @@ In this lab I learned to work with Ansible, a software for IT management and aut
   * [Accounts](#accounts)
 
 * Technical Content
-  * [New Networkin (controller, ansible01, ansible02](#new-networking)
+  * [New Networking (controller, ansible01, ansible02)](#new-networking)
   * [Elevation and SSH Without a Password](#elevation-and-ssh-without-a-password)
   * [Testing Ansible](#testing-ansible)
   * [Webmin Playbook Installation (ansible02)](#webmin-playbook-installation-ansible02)
