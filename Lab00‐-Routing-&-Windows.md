@@ -1,7 +1,10 @@
 **Objective** <br></br>
 In this lab, I set out to revisit the skills I learned from SYS255 to recreate a similar environment as a foundation for future labs. This included setting up and networking a domain and 4 machines (fw01, wks01, ad01, and mgmt01). I practiced using a server core and the server manager application to manage AD and DNS. <br></br>
 ***
-**3 Concepts I want to Know More About**
+**Table of Contents**
+* 
+***
+#### **3 Concepts I want to Know More About**
 * 1: PowerShell Cmdlets
   * https://learn.microsoft.com/en-us/training/paths/maintain-system-administration-tasks-windows-powershell/
 * * Many uses in System Administration
@@ -13,13 +16,13 @@ In this lab, I set out to revisit the skills I learned from SYS255 to recreate a
   * sconfig alternatives: Kaseye VSA, SolarWinds NPM, Automox
   * Network configuration tools: https://www.bleepingcomputer.com/sysadmin/guides/best-network-config-tools/
 ***
-**Resources used:**
+#### **Resources used:**
 * Perplexity AI
 * SYS255 Labs: https://docs.google.com/document/d/1fGtUcwb7131nRH1fk4nGSGXXOA4GkZb4n1snCJmlGeU/edit#heading=h.23gysb7e448l <br></br>
 * MicroSoft Active Directory Guide: https://learn.microsoft.com/en-us/powershell/module/activedirectory/?view=windowsserver2025-ps
 * SYS265 Labs: https://docs.google.com/document/d/1549pq-JNdN6JLoh6C89aoi4PEQvcrqgThyiJgsuOAIE/edit?usp=sharing
 ***
-**IP Assignments:**
+#### **IP Assignments:**
 * WAN IP (synonymous with fw interface 1/em0): 10.0.17.117/24
 * LAN IP (synonymous with fw interface 2/em1): 10.0.5.2/24
 * Upstream Gateway: 10.0.17.2/24
@@ -28,19 +31,19 @@ In this lab, I set out to revisit the skills I learned from SYS255 to recreate a
 * ad01-rune ip: 10.0.5.5/24
 * mgmt01-rune ip: 10.0.5.10/24
 ***
-**Accounts:**
+#### **Accounts:**
 * rune.seregina-loc: password A (local admin. wks01)
 * RUNE\Administrator: password A (domain admin)
 * rune.seregina & rune.seregina1: password A (domain named users)
 * rune.seregina-adm: password A (domain named admin)
 ***
-**FW Networking & Requirements:**
+#### **FW Networking & Requirements:**
 * Add a new Network adapter
   * Net adapter 1: Connected to the WAN
   * Net adapter 2: Connected to the LAN
 * ![{3B51BB6E-3D1D-486C-8C58-8C2773679AFA}](https://github.com/user-attachments/assets/6dc698bb-6214-4b4d-a655-aee367148921)
 ***
-**WKS01 Networking & Requirements:**
+#### **WKS01 Networking & Requirements:**
 * Change net adapter to LAN
 * Change Hostname:
   * ![{3084C384-A2C3-4720-A842-FB00AED00B4C}](https://github.com/user-attachments/assets/e38b36c9-fd46-48e3-aefb-0e0efa4e60d6)
@@ -50,16 +53,16 @@ In this lab, I set out to revisit the skills I learned from SYS255 to recreate a
   * Network & Internet Settings (Lower Right Corner)
   * Ethernet > Change Adapter options > IPv4 > Properties > Use the Following IP Address
 ***
-**pFsense:**
+#### **pFsense:**
 * Access pfsense using wks01 (networked) and going to https://10.0.5.2
 * Settings?
   * ![{790ABADB-C257-4733-92B0-A0927A96EC41}](https://github.com/user-attachments/assets/739f73b5-bd7e-40fb-a875-b393b0793b44)
 ***
-**sconfig:**
+#### **sconfig:**
 * Change network configuration: 8) network settings > 1) select available network adapters > 1) set adapter network address > set IP, netmask, default gateway. Select 2) Set DNS servers to add DNS
 * Change hostname: 2) Computer Name
 ***
-**Installing AD on Server core**
+#### **Installing AD on Server core**
 * Invoke PowerShell using...."powershell"
 * Install-WindowsFeature AD-Domain-Services -IncludeManagement Tools
 * Install-ADDSForest -DomainName rune.local
@@ -87,13 +90,13 @@ In this lab, I set out to revisit the skills I learned from SYS255 to recreate a
   * Manually add PTR records:
   * New Pointer (PTR) > Type hostname > Type IP Address
 ***
-**Adding wks01-rune to the Domain**
+#### **Adding wks01-rune to the Domain**
 * What needs to be changed? Update DNS server from 8.8.8.8 to 10.0.5.5. Test connectivity and name resolution
   * nslookup rune.local
   * ping ad01-rune.rune.local
 * Control Panel > System & Security > System > Change settings under Computer name, domain, and workgroup settings
 ***
-**PowerShell AD&DNS Testing Cmdlets**
+#### **PowerShell AD&DNS Testing Cmdlets**
 * Get-ADComputer -Filter *
   * Retrieves information about a computer or multiple computers within an Active Directory domain
   * -Filter sets a filter (query string) for which computers to retrieve, in this case "*" means all (regex!)
@@ -126,7 +129,7 @@ s)
   * -Hops: specifies number of hops to traverse when using trace route command, in this case, 3 hops
   * ![Screenshot 2025-01-16 143323](https://github.com/user-attachments/assets/7208ed3e-9e22-49c2-8dd2-4ef2f978e139)
 ***
-**Troubleshooting**
+#### **Troubleshooting**
 * When using sconfig, if IPv6 is disabled during the internal build process, sconfig will exit with an error code when trying to select a network adapter. Through research, I found a command to bypass this and enable IPv6 on all adapters is:
   * Get-NetAdapterBinding | Enable-NetAdapterBinding -ComponentID ms_tcpip6
   * However this still didn't work :(
@@ -136,5 +139,5 @@ s)
   * netsh interface ipv4 set dns name="Ethernet" static 10.0.5.5
   * Not sure which fix worked, but eventually the DNS server changed correctly!
 ***
-**Reflection** <br></br>
+#### **Reflection** <br></br>
 This lab was a good review of previous labs' setup, architecture, tools, and commands. I feel more adequately prepared to tackle new topics after getting reacquainted with topics such as network configurations, AD, and DNS.
