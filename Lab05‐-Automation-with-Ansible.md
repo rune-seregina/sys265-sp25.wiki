@@ -1,7 +1,7 @@
 **Objective** <br></br>
 In this lab I learned to work with Ansible, a software for IT management and automation. To do so, I deployed 3 new machines, controller (Ubuntu), and Ansible 1 and Ansible 2 which each ran their own web service configured through Ansible. I also played with more SSH/RSA configurations such as passwordless sudo elevation and OpenSSH.
 ***
-**Vocab**
+#### **Vocab**
 * Ansible: An open-source automation software for configuring systems, deploying applications, and managing configurations
   * Ansible Playbook: a file that contains a set of instructions for automating tasks on remote hosts
   * .yml files are used for writing configuration files
@@ -11,12 +11,12 @@ In this lab I learned to work with Ansible, a software for IT management and aut
 * OpenSSH: open-source version of SSH for cross-platform management
 * Chocolatey: software for software management automation
 *** 
-**Resources used:**
+#### **Resources used:**
 * SYS255 Labs: https://docs.google.com/document/d/1fGtUcwb7131nRH1fk4nGSGXXOA4GkZb4n1snCJmlGeU/edit?tab=t.0#heading=h.2ijma45asmp2
 * SYS265 Labs: https://docs.google.com/document/d/1549pq-JNdN6JLoh6C89aoi4PEQvcrqgThyiJgsuOAIE/edit?usp=sharing
 * Perplexity AI
 ***
-**IP Assignments:**
+#### **IP Assignments:**
 * WAN IP (synonymous with fw interface 1/em0): 10.0.17.117/24
 * LAN IP (synonymous with fw interface 2/em1): 10.0.5.2/24
 * Upstream Gateway: 10.0.17.2/24
@@ -31,7 +31,7 @@ In this lab I learned to work with Ansible, a software for IT management and aut
 * ansible01-rune ip: 10.0.5.91/24
 * ansible02-rune ip: 10.0.5.92/24
 ***
-**Accounts:**
+#### **Accounts:**
 * rune.seregina-loc: password A (local admin. wks01)
 * RUNE\Administrator: password A (domain admin)
 * rune.seregina & rune.seregina1: password A (domain named users)
@@ -44,7 +44,7 @@ In this lab I learned to work with Ansible, a software for IT management and aut
 * deployer@ansible01: password C
 * deployer@ansible02: password C
 ***
-**New Networking**
+#### **New Networking**
 * Bye-bye web01, nmon01, and docker01!
 * Hello controller, ansible01, and ansible02
 * Controller:
@@ -68,7 +68,7 @@ In this lab I learned to work with Ansible, a software for IT management and aut
   * ![image](https://github.com/user-attachments/assets/4c12a90a-df79-4e1d-a7d9-11895b06ed38)
   * ![image](https://github.com/user-attachments/assets/06cb051d-bcd1-44bd-9645-b3565655fb50)
 ***
-**Elevation and SSH Without a Password**
+#### **Elevation and SSH Without a Password**
 * On controller, ansible01, and ansible02:
   * `cd /etc/sudoers.d`
   * `vi sys265`
@@ -83,7 +83,7 @@ deployer     ALL=(ALL)     NOPASSWD: ALL
   * `ssh-copy-id deployer@ansible01-rune && ssh-copy-id deployer@ansible02-rune`
   * ![image](https://github.com/user-attachments/assets/87b58b37-78cb-4921-9dc9-681ad30c4116)
 ***
-**Testing Ansible**
+#### **Testing Ansible**
 * Install Ansible 
   * `sudo apt install ansible sshpass python3-paramiko`
 * Creating directory structure
@@ -108,7 +108,7 @@ ansible01-rune
 ansible02-rune
 ```
 ***
-**Webmin Playbook Installation (ansible02)**
+#### **Webmin Playbook Installation (ansible02)**
 * `cd ~/ansible`
 * `ansible-galaxy install semuadmin -p roles/`
 * `nano roles/webmin.yml`
@@ -133,9 +133,8 @@ ansible02-rune
 * `nano roles/webmin.yml`
 * http://ansible02-rune.rune.local:10000
 * ![image](https://github.com/user-attachments/assets/66ce344c-5597-46be-b0fe-f009fcda5d77)
-
 ***
-**Apache Server Configuration**
+#### **Apache Server Configuration**
 * found role: https://galaxy.ansible.com/ui/standalone/roles/allanroque/deploy_apache_server/
 * `ansible-galaxy role install allanroque.deploy`
 * make sure ansible01-rune is in the "apache" category in inventory.txt
@@ -158,7 +157,7 @@ ansible02-rune
 * http://ansible01-rune
 * ![image](https://github.com/user-attachments/assets/f40413eb-2727-4955-96df-4d923bb24887)
 ***
-**Getting MGMT01 Ready for Ansible**
+#### **Getting MGMT01 Ready for Ansible**
 * OpenSSH Server
   * `Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0`
   * `Start-Service sshd`
@@ -250,7 +249,7 @@ ansible_become_user=Administrator@rune.local
 **View Chocolatey Installs**
 * ![image](https://github.com/user-attachments/assets/829c9479-3f10-47fb-a360-5037e4b4f910)
 ***
-**Troubleshooting**
+#### **Troubleshooting**
 * I used the useradd command to add the named sudo users and deployer users on controller, ansible01, and ansible02, which had some errors with not creating home directories for users. I bypassed this by using `mkdir /home/(user)` and `chown user:user /home/user`, but then I noticed the name was not showing up in the command line. I found this link:
 * https://askubuntu.com/questions/388440/why-is-there-no-name-showing-at-the-command-line
 * Following this link, I ran the following command for my accounts: `sudo chsh -s /bin/bash user`
@@ -268,6 +267,6 @@ ansible_become_user=Administrator@rune.local
   * Deleting and reinstalling Chocolatey
   * Using the Domain admin and not the named administrator account 
 ***
-**Reflection** <br></br>
+#### **Reflection** <br></br>
 I personally did not working with Ansible, it was incredibly difficult to find compatible roles that actually worked (I must have tried 20...). Understanding the requirements and necessary syntax of the .yml file was also difficult. Overall, I am struggling with this topic more-so than other topics. Also, oh my god, what an absolute headache this was for Windows. I spent 12 hours and barely maneged to get things to work properly on Windows. Never again...
 * ![image](https://github.com/user-attachments/assets/52b7bfc8-a688-4cf2-b930-5594acf36453)
