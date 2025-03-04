@@ -1,6 +1,28 @@
 **Objective** <br></br>
 In this lab I learned to work with Ansible, a software for IT management and automation. To do so, I deployed 3 new machines, controller (Ubuntu), and Ansible 1 and Ansible 2 which each ran their own web service configured through Ansible. I also played with more SSH/RSA configurations such as passwordless sudo elevation and OpenSSH.
 ***
+**Table of Contents**
+* Intro
+  * [Vocab](#vocab)
+  * [Resources Used](#resources-used)
+  * [IP Assignments](#ip-assignments)
+  * [Accounts](#accounts)
+
+* Technical Content
+  * [New Networkin (controller, ansible01, ansible02](#new-networking)
+  * [Elevation and SSH Without a Password](#elevation-and-ssh-without-a-password)
+  * [Testing Ansible](#testing-ansible)
+  * [Webmin Playbook Installation (ansible02)](#webmin-playbook-installation-ansible02)
+  * [Apache Server Configuration (ansible01)](#apache-server-configuration)
+  * [Getting Windows (mgmt01) Ready for Ansible](#getting-mgmt01-ready-for-ansible)
+  * [Getting Windows (wks01) Ready for Ansible](#getting-wks01-ready-for-ansible)
+  * [Installing Windows Software](#intalling-windows-software)
+  * [View Chocolatey Installs](#view-chocolatey-installs)
+
+* Conclusion
+  * [Troubleshooting](#troubleshooting)
+  * [Reflection](#reflection)
+***
 #### **Vocab**
 * Ansible: An open-source automation software for configuring systems, deploying applications, and managing configurations
   * Ansible Playbook: a file that contains a set of instructions for automating tasks on remote hosts
@@ -188,7 +210,7 @@ ansible_ssh_common_args='-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/
 ```
 * `ansible windows -i inventory.txt -m win_ping -u rune.seregina-adm@rune.local --askpass`
 ***
-**Get wks01 Ready for Ansible**
+### **Get wks01 Ready for Ansible**
 * Repeat OpenSSH installation on wks01
   * additionally, add firewall rules to allow ICMPv4 (pings) and allow SSH
   * ![image](https://github.com/user-attachments/assets/59877c4e-5de7-4a81-9e58-cceca98c5d50)
@@ -202,7 +224,7 @@ mgmt01-rune
 wks01-rune
 ```
 ***
-**Installing Windows Software**
+#### **Installing Windows Software**
 * Install Chocolatey on mgmt01 and wks01 using this guide: https://chocolatey.org/install
 * Create ~/ansible/roles/windows_software.yml
 ```
@@ -246,7 +268,7 @@ ansible_become_user=Administrator@rune.local
 ```
 * run `ansible-playbook -i inventory.txt roles/windows_software.yml -u Administrator@rune.local --askpass`
 ***
-**View Chocolatey Installs**
+#### **View Chocolatey Installs**
 * ![image](https://github.com/user-attachments/assets/829c9479-3f10-47fb-a360-5037e4b4f910)
 ***
 #### **Troubleshooting**
