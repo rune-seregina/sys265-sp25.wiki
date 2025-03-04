@@ -1,17 +1,17 @@
 **Objective** <br></br>
 In this lab, I set out to create an OU and a GPO within my domain, and use this to deploy software.
 ***
-**Vocab**
+#### **Vocab**
 * OU: Organizational Unit- container objects in Active Directory that allows management of network resources (users, computers, and other objects)
 * Group Policy: provides centralized, policy-based approach to system management that can be applied at different AD container levels, such as domains, sites or organizational units (OUs)
   * Group Policy Object (GPO): describes one specific set of rules or settings to control how Windows systems and applications behave
 *** 
-**Resources used:**
+#### **Resources used:**
 * SYS255 Labs: https://docs.google.com/document/d/1fGtUcwb7131nRH1fk4nGSGXXOA4GkZb4n1snCJmlGeU/edit?tab=t.0#heading=h.2ijma45asmp2
 * SYS265 Labs: https://docs.google.com/document/d/1549pq-JNdN6JLoh6C89aoi4PEQvcrqgThyiJgsuOAIE/edit?usp=sharing
 * Perplexity AI
 ***
-**IP Assignments:**
+#### **IP Assignments:**
 * WAN IP (synonymous with fw interface 1/em0): 10.0.17.117/24
 * LAN IP (synonymous with fw interface 2/em1): 10.0.5.2/24
 * Upstream Gateway: 10.0.17.2/24
@@ -26,7 +26,7 @@ In this lab, I set out to create an OU and a GPO within my domain, and use this 
 * ansible01-rune ip: 10.0.5.91/24
 * ansible02-rune ip: 10.0.5.92/24
 ***
-**Accounts:**
+#### **Accounts:**
 * rune.seregina-loc: password A (local admin. wks01)
 * RUNE\Administrator: password A (domain admin)
 * Administrator@ad01-rune: password B
@@ -40,7 +40,7 @@ In this lab, I set out to create an OU and a GPO within my domain, and use this 
 * deployer@ansible01: password C
 * deployer@ansible02: password C
 ***
-**Preparing Test OU**
+#### **Preparing Test OU**
 * Through Server Manager: mgmt01 > Server Manager > ad01 > Active Directory Users and Computers > rune.local > New Object > Organizational Unit > Group Name = Test OU
 * Through PS on ad01 from mgmt01: `Enter-PSSession ad01-rune`
 * Make new OU "Software Deploy":
@@ -55,7 +55,7 @@ In this lab, I set out to create an OU and a GPO within my domain, and use this 
 * Delete Test OU
   * `Remove-ADOrganizationalUnit -Identity "OU=Test OU,DC=rune,DC=local" -Confirm:$false`
 ***
-**Deploying Putty Software via GPO**
+#### **Deploying Putty Software via GPO**
 * On mgmt01: Server Manager > Manage > Select Roles and Features > Features > Remote Server Administration Tools > Role Administration Tools > File Services Tools > File Server Resource Manager Tools
 * On mgmt01: Server Manager > Manage > Select Roles and Features > Server Roles > File and Storage Services > File and iSCSI Services > File Server Resource Manager
 * Creating a Share on mgmt01: File and Storage Services > Shares > start the New Share Wizard > SMB Share - Quick > Enter Name ("Software")
@@ -84,9 +84,9 @@ Get-WinEvent -FilterHashtable @{
 } | Where-Object { $_.Message -like "*PuTTY release 0.83 (64-bit)*" -and $_.Message -like "*Deploy SW*" } | Select-Object -First 1 | Format-List
 ```
 ***
-**Troubleshooting**
+#### **Troubleshooting**
 * My password for RUNE\Administrator expired, but this was not clear to me because I was getting a lot of nondescript errors when attempting to make changes to ad01 and mgmt01from mgmt01. Luckily this was an easy fix, as I was prompted to change my password upon logging in to ad01. 
 * In order for the PuTTY software to be properly installed on wks01, I gave mgmt01 and RUNE\Administrator permissions to view the share so that wks01 could access the software directly from the share.
 ***
-**Reflection** <br></br>
+#### **Reflection** <br></br>
 Pretty straightforward lab, but a good review for OU's and GPO! Also was fun being able to deploy software remotely, a good skill to have.
