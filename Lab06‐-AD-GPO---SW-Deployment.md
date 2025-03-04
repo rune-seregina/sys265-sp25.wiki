@@ -48,8 +48,8 @@ In this lab, I set out to create an OU and a GPO within my domain, and use this 
 * Add wks01 to Software Deploy
   * `Move-ADObject -Identity "CN=WKS01,CN=Computers,DC=rune,DC=local" -TargetPath "OU=Software Deploy,DC=rune,DC=local"`
 * Add regular named user(s) to Software Deploy
-  * `Move-ADObject -Identity "CN=Rune Seregina,CN=Users,DC=rune,DC=local" -TargetPath "OU=Software Deploy,DC=rune,DC=local"
-* `Move-ADObject -Identity "CN=Rune Seregina1,CN=Users,DC=rune,DC=local" -TargetPath "OU=Software Deploy,DC=rune,DC=local"
+  * `Move-ADObject -Identity "CN=Rune Seregina,CN=Users,DC=rune,DC=local" -TargetPath "OU=Software Deploy,DC=rune,DC=local"`
+* `Move-ADObject -Identity "CN=Rune Seregina1,CN=Users,DC=rune,DC=local" -TargetPath "OU=Software Deploy,DC=rune,DC=local"`
 * Turn accidental OU deletion protection off for Test OU
   * `Set-ADOrganizationalUnit -Identity "OU=Test OU,DC=rune,DC=local" -ProtectedFromAccidentalDeletion $false`
 * Delete Test OU
