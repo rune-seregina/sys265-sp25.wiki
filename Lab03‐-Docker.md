@@ -1,6 +1,23 @@
 **Objective** <br></br>
 The objective of this lab was to configure the docker01 VM and gain familiarity with basic docker concepts and commands.
 ***
+**Table of Contents**
+* Intro
+  * [Vocab](#vocab)
+  * [Resources Used](#resources-used)
+  * [IP Assignments](#ip-assignments)
+  * [Accounts](#accounts)
+
+* Technical Content
+  * [docker01 Networking & Setup](#docker01-networking--setup)
+  * [Install Docker and Docker-Compose](#install-docker--docker-compose)
+  * [Creating a Sample Python Web App Using Docker](#creating-a-sample-python-web-app-using-docker)
+  * [Dockerized Wordpress](#dockerized-wordpress)
+
+* Conclusion
+  * [Troubleshooting](#troubleshooting)
+  * [Reflection](#reflection)
+***
 #### **Vocab**
 * Docker: a software platform for operating applications in containers
   * Containers: isolated environments with all requirements needed to run an application
@@ -135,7 +152,7 @@ The objective of this lab was to configure the docker01 VM and gain familiarity 
 * Browse to docker01-rune/wp-admin/install.php
   * ![image](https://github.com/user-attachments/assets/d7f2ff3b-5e51-48ee-b653-95192be57b58)
 ***
-####**Troubleshooting**
+#### **Troubleshooting**
 * Had some trouble with errors popping up when trying to join docker01-rune to the rune.local domain. Ended up referencing the SYS255 lab using realmd and tweaking the commands to use Ubuntu's apt package management system.
 * docker run -d -P training/webapp python app.py was too depreciated and didn't work. I decided to make my own sample Python webapp for Docker!
 * My IE Enhanced Security Configuration was messing up a lot of things during the Dockerized WordPress install. I found out that it was bugged in my Server Manager and was refusing to shut off. I found this command which worked to shut it off:
