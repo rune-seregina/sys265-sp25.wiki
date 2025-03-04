@@ -256,7 +256,7 @@ ansible_become_user=Administrator@rune.local
 * Following this link, I ran the following command for my accounts: `sudo chsh -s /bin/bash user`
 * The webmin playbook off Ansible Galaxy was configured to be for Debian and not Rocky Linux. I changed the configuration file located at ~/ansible/roles/semuadmin.webmin/tasks/webmin.yml to reflect the correct OS to fix this.
 * I could not install the OpenSSH Server on mgmt01 with an error saying "Add-WindowsCapability : The service cannot be started, either because it is disabled or because it has no enabled devices associated with it." This turned out to be an issue with wuauserv, Microsoft's download/installation service, which was stopped. Here are the commands I ran to troubleshoot/fix this:
-  * `Get-Service wuauserv | Select-Object Name, Status, StartType (returned: Disabled)
+  * `Get-Service wuauserv | Select-Object Name, Status, StartType (returned: Disabled)`
   * `Set-Service wuauserv -StartupType Automatic`
   * `Start-Service wuauserv`
 * I had to try SO many things to get windows_software.yml to work properly on mgmt01 and wks01. First, I had to install chocolatey on both these machines (which returned an error where I had to install another software for this to work). After this I still get permissions errors when running the Ansible command for installs. I tried:
