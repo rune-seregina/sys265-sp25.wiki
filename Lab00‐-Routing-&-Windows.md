@@ -20,7 +20,7 @@ In this lab, I set out to revisit the skills I learned from SYS255 to recreate a
 
 * Conclusion
   * [Troubleshooting](#troubleshooting)
-  * [Reflection](#reflection)
+  * [Reflection](#reflection-)
 ***
 #### **3 Concepts I want to Know More About**
 * 1: PowerShell Cmdlets
