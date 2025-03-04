@@ -44,7 +44,7 @@ In this lab, I set out to create an OU and a GPO within my domain, and use this 
 * Through Server Manager: mgmt01 > Server Manager > ad01 > Active Directory Users and Computers > rune.local > New Object > Organizational Unit > Group Name = Test OU
 * Through PS on ad01 from mgmt01: `Enter-PSSession ad01-rune`
 * Make new OU "Software Deploy":
-  * `New-ADOrganizationalUnit -Name "Software Deploy" -Path "DC=rune,DC=local"
+  * `New-ADOrganizationalUnit -Name "Software Deploy" -Path "DC=rune,DC=local"`
 * Add wks01 to Software Deploy
   * `Move-ADObject -Identity "CN=WKS01,CN=Computers,DC=rune,DC=local" -TargetPath "OU=Software Deploy,DC=rune,DC=local"`
 * Add regular named user(s) to Software Deploy
