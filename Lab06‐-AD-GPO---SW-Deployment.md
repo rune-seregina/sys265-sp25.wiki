@@ -57,7 +57,7 @@ In this lab, I set out to create an OU and a GPO within my domain, and use this 
 ***
 **Deploying Putty Software via GPO**
 * On mgmt01: Server Manager > Manage > Select Roles and Features > Features > Remote Server Administration Tools > Role Administration Tools > File Services Tools > File Server Resource Manager Tools
-* On mgmt01 and ad01: Server Manager > Manage > Select Roles and Features > Server Roles > File and Storage Services > File and iSCSI Services > File Server Resource Manager
+* On mgmt01: Server Manager > Manage > Select Roles and Features > Server Roles > File and Storage Services > File and iSCSI Services > File Server Resource Manager
 * Creating a Share on mgmt01: File and Storage Services > Shares > start the New Share Wizard > SMB Share - Quick > Enter Name ("Software")
 * Add puTTy to share: open share, drag from downloads to C:\Shares\Software (after downloading it off the putty website)
 * on mgmt01: `netsh advfirewall firewall set rule group=”Remote File Server Resource Manager Management” new enable=yes`
