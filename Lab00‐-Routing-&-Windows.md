@@ -2,19 +2,25 @@
 In this lab, I set out to revisit the skills I learned from SYS255 to recreate a similar environment as a foundation for future labs. This included setting up and networking a domain and 4 machines (fw01, wks01, ad01, and mgmt01). I practiced using a server core and the server manager application to manage AD and DNS. <br></br>
 ***
 **Table of Contents**
-* [3 Concepts I want to Know More About](Lab00%E2%80%90-Routing-&-Windows#3-concepts-i-want-to-know-more-about)
-* [Resources Used](#resources-used)
-* [IP Assignments](#ip-assignments)
-* [Accounts](#accounts)
-* [FW Networking and Requirements](#fw-networking--requirements)
-* [Workstation Networking and Requirements](#wks01-networking--requirements)
-* [pFsense](#pfsense)
-* [sconfig](#sconfig)
-* [Installing AD on Server core](#installing-ad-on-server-core)
-* [Server Manager on mgmt01](#server-manager-on-mgmt01)
-* [Adding wks01 to the Domain](#adding-wks01-rune-to-the-domain)
-* [PowerShell AD&DNS Testing Cmdlets](#powershell-addns-testing-cmdlets)
-* [Troubleshooting](#troubleshooting)
+* Intro
+  * [3 Concepts I want to Know More About](Lab00%E2%80%90-Routing-&-Windows#3-concepts-i-want-to-know-more-about)
+  * [Resources Used](#resources-used)
+  * [IP Assignments](#ip-assignments)
+  * [Accounts](#accounts)
+
+* Technical Content
+  * [FW Networking and Requirements](#fw-networking--requirements)
+  * [Workstation Networking and Requirements](#wks01-networking--requirements)
+  * [pFsense](#pfsense)
+  * [sconfig](#sconfig)
+  * [Installing AD on Server core](#installing-ad-on-server-core)
+  * [Server Manager on mgmt01](#server-manager-on-mgmt01)
+  * [Adding wks01 to the Domain](#adding-wks01-rune-to-the-domain)
+  * [PowerShell AD&DNS Testing Cmdlets](#powershell-addns-testing-cmdlets)
+
+* Conclusion
+  * [Troubleshooting](#troubleshooting)
+  * [Reflection](#reflection)
 ***
 #### **3 Concepts I want to Know More About**
 * 1: PowerShell Cmdlets
