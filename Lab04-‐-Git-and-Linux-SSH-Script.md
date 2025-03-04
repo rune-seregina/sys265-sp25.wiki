@@ -1,7 +1,7 @@
 **Objective** <br></br>
 Understanding and working with Git - gain familiarity with git on Ubuntu, CentOS, and Windows, how to clone repositories, commit and push, as well as pull files from Git, and creating a script to add new users with RSA key authentication & no password.
 ***
-**Vocab**
+#### **Vocab**
 * Git: an open-source DevOps tool used for source code management, specifically for tracking changes in source code.
   * git clone: clones a repository into a new directory, creating remote-tracking branches
   * git add: updates index with the most current content, preparing for a commit
@@ -12,14 +12,14 @@ Understanding and working with Git - gain familiarity with git on Ubuntu, CentOS
   * git pull:  updates a local repo with changes from a remote repo
 * .sh file: shell script file to be executed by a Unix shell
 *** 
-**Resources used:**
+#### **Resources used:**
 * SYS255 Labs: https://docs.google.com/document/d/1fGtUcwb7131nRH1fk4nGSGXXOA4GkZb4n1snCJmlGeU/edit?tab=t.0#heading=h.2ijma45asmp2
 * SYS265 Labs: https://docs.google.com/document/d/1549pq-JNdN6JLoh6C89aoi4PEQvcrqgThyiJgsuOAIE/edit?usp=sharing
 * https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token
 * Perplexity AI
 * https://git-scm.com/docs/
 ***
-**IP Assignments:**
+#### **IP Assignments:**
 * WAN IP (synonymous with fw interface 1/em0): 10.0.17.117/24
 * LAN IP (synonymous with fw interface 2/em1): 10.0.5.2/24
 * Upstream Gateway: 10.0.17.2/24
@@ -31,7 +31,7 @@ Understanding and working with Git - gain familiarity with git on Ubuntu, CentOS
 * nmon01-rune ip: 10.0.5.11/24
 * docker01-rune ip: 10.0.5.12/24
 ***
-**Accounts:**
+#### **Accounts:**
 * rune.seregina-loc: password A (local admin. wks01)
 * RUNE\Administrator: password A (domain admin)
 * rune.seregina & rune.seregina1: password A (domain named users)
@@ -40,7 +40,7 @@ Understanding and working with Git - gain familiarity with git on Ubuntu, CentOS
 * rune@web01: password A (web01 sudo user)
 * rune@docker01: password A
 ***
-**Installing Git on Ubuntu (docker01)**
+#### **Installing Git on Ubuntu (docker01)**
 * **Basic Installation:**
 * `sudo apt-get install git`
 * `git --version`
@@ -71,7 +71,7 @@ Understanding and working with Git - gain familiarity with git on Ubuntu, CentOS
 * `git push`
 * ![image](https://github.com/user-attachments/assets/d9182af2-3ad3-4fee-b339-ef5534b89be4)
 ***
-**Installing Git on Windows (mgmt01):**
+#### **Installing Git on Windows (mgmt01):**
 * Visit: https://git-scm.com/downloads/win
 * Similar steps, clone repo
   * `git clone https://github.com/rune-seregina/sys265-sp25`
@@ -90,7 +90,7 @@ Understanding and working with Git - gain familiarity with git on Ubuntu, CentOS
 * Commit
   * ![image](https://github.com/user-attachments/assets/af2f9d75-0cd7-4467-a6ff-913a5e291dc0)
 ***
-**Installing Git on CentOS (web01-rune):**
+#### **Installing Git on CentOS (web01-rune):**
 * `sudo yum install git`
 * `git clone https://github.com/rune-seregina/sys265-sp25`
 * let's organize a bit and make a placeholder file for a new shell script.
@@ -108,7 +108,7 @@ Understanding and working with Git - gain familiarity with git on Ubuntu, CentOS
   * `git push`
 * ![image](https://github.com/user-attachments/assets/b39886a8-eea0-407e-ad21-2f594c32d81f)
 ***
-**RSA Key Pair**
+#### **RSA Key Pair**
 * `cd ~/sys265-sp25/linux/public-keys`
 * `ssh-keygen -t rsa -C "sys265" (no passphrase)
 * `cp ~/.ssh/id_rsa.pub .`
@@ -118,7 +118,7 @@ Understanding and working with Git - gain familiarity with git on Ubuntu, CentOS
   * `git push`
 * ![image](https://github.com/user-attachments/assets/9dc06662-84b2-46b1-9c46-d480faf8a92a)
 ***
-**Manual Creation: New User that Uses the RSA Private Key**
+#### **Manual Creation: New User that Uses the RSA Private Key**
 * Synchronize docker01
   * `ssh rune@docker01-rune`
   * `cd sys265-sp25`
@@ -142,7 +142,7 @@ Understanding and working with Git - gain familiarity with git on Ubuntu, CentOS
   * `ssh rune@web01-rune`
   * `ssh sys265@docker01-rune`
 ***
-**Script: New User that Uses the RSA Private Key**
+#### **Script: New User that Uses the RSA Private Key**
 <br></br>
 ```
 # secure-ssh.sh
@@ -191,8 +191,8 @@ echo " Root SSH login has been disabled"
   * ![image](https://github.com/user-attachments/assets/a1f3cd84-4df8-4be6-9d68-52b18bf271c7)
   * ![image](https://github.com/user-attachments/assets/984adc7b-4bcf-409a-8bf5-0e95fff23cde)
 ***
-**Troubleshooting**
+#### **Troubleshooting**
 * No troubleshooting here!
 ***
-**Reflection** <br></br>
+#### **Reflection** <br></br>
 This was a very fun lab which was very appreciated in helping me learn the applications of Git which I previously did not understand. I also liked working with multiple operating systems that all were connected to the same repository. I can see the contents of this lab being very useful to me in the future.
