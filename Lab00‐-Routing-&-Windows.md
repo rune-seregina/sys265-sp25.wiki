@@ -2,9 +2,19 @@
 In this lab, I set out to revisit the skills I learned from SYS255 to recreate a similar environment as a foundation for future labs. This included setting up and networking a domain and 4 machines (fw01, wks01, ad01, and mgmt01). I practiced using a server core and the server manager application to manage AD and DNS. <br></br>
 ***
 **Table of Contents**
-* [3 Concepts I want to Know More About](https://github.com/rune-seregina/sys265-sp25/wiki/Lab00%E2%80%90-Routing-&-Windows#3-concepts-i-want-to-know-more-about)
-* [Resources Used](https://github.com/rune-seregina/sys265-sp25/wiki/Lab00%E2%80%90-Routing-&-Windows#resources-used)
-* [FW Networking and Requirements](Lab00%E2%80%90-Routing-&-Windows#fw-networking--requirements)
+* [3 Concepts I want to Know More About](Lab00%E2%80%90-Routing-&-Windows#3-concepts-i-want-to-know-more-about)
+* [Resources Used](#resources-used)
+* [IP Assignments](#ip-assignments)
+* [Accounts](#accounts)
+* [FW Networking and Requirements](#fw-networking--requirements)
+* [Workstation Networking and Requirements](#wks01-networking--requirements)
+* [pFsense](#pfsense)
+* [sconfig](#sconfig)
+* [Installing AD on Server core](#installing-ad-on-server-core)
+* [Server Manager on mgmt01](#server-manager-on-mgmt01)
+* [Adding wks01 to the Domain](#adding-wks01-rune-to-the-domain)
+* [PowerShell AD&DNS Testing Cmdlets](#powershell-addns-testing-cmdlets)
+* [Troubleshooting](#troubleshooting)
 ***
 #### **3 Concepts I want to Know More About**
 * 1: PowerShell Cmdlets
@@ -69,7 +79,7 @@ In this lab, I set out to revisit the skills I learned from SYS255 to recreate a
 * Install-WindowsFeature AD-Domain-Services -IncludeManagement Tools
 * Install-ADDSForest -DomainName rune.local
 ***
-**Server Manager on mgmt01**
+#### **Server Manager on mgmt01**
 * Add mgmt01 to domain
   * Control Panel > System & Security > System > Change settings under Computer name, domain, and workgroup settings
   * Change domain > rune.local
