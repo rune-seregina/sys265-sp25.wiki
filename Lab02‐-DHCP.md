@@ -1,6 +1,23 @@
 **Objective** <br></br>
 Configure ad01 to be a DHCP server and configure wks01 to receive DHCP services from ad01.
 ***
+**Table of Contents**
+* Intro
+  * [Resources Used](#resources-used)
+  * [IP Assignments](#ip-assignments)
+  * [Accounts](#accounts)
+
+* Technical Content
+  * [Adding DHCP Server on ad01](#adding-dhcp-server-on-ad01)
+  * [Installing DHCP Features on ad01](#installing-dhcp-features-on-ad01)
+  * [Configuring DHCP](#configuring-dhcp)
+  * [Configuring wks01](#configuring-wks01)
+  * [dhcp_check.ps1*](#dhcp_checkps1)
+
+* Conclusion
+  * [Troubleshooting](#troubleshooting)
+  * [Reflection](#reflection)
+***
 #### **Resources used:**
 * SYS255 Labs: https://docs.google.com/document/d/1fGtUcwb7131nRH1fk4nGSGXXOA4GkZb4n1snCJmlGeU/edit#heading=h.23gysb7e448l <br></br>
 * SYS265 Labs: https://docs.google.com/document/d/1549pq-JNdN6JLoh6C89aoi4PEQvcrqgThyiJgsuOAIE/edit?usp=sharing
