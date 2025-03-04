@@ -1,6 +1,24 @@
 **Objective** <br></br>
 In this lab, I configured SNMP Services on 3 of my machines: fw01, web01, and ad01. I also set up my networking monitoring machine, nmon01.  <br></br>
 ***
+**Table of Contents**
+* [Vocab](#vocab)
+* [Resources Used](#resources-used)
+* [IP Assignments](#ip-assignments)
+* [Accounts](#accounts)
+* [Enabling SNMP on pfSense](#enabling-snmp-on-pfsense)
+* [nmtui (wks01 and nmon01)](#nmtui-wks01nmon01)
+* [Named sudo User and Disabling Root SSH (wks01 and nmon01)](#nmon01--web01---named-sudo-user-and-disabling-root-ssh)
+* [Installing & Testing SNMP Client on nmon01](#installing--testing-snmp-client-on-nmon01)
+* [Installing SNMPD on web01](#install-snmpd-on-web01)
+* [Installing SNMP Using Server Manager (mgmt01 and ad01)](#installing-snmp-using-server-manager)
+* [Remote Computer Management Error](#remote-computer-management-error)
+* [SNMP Service Security Properties](#snmp-service-security-properties)
+* [Querying ad01 From nmon01](#querying-ad01-from-nmon01)
+* [tcpdump](#tcpdump)
+* [Troubleshooting](#troubleshooting)
+* [Reflection](#reflection)
+***
 #### **Vocab**
 * SNMP: "Simple Network Management Protocol" industry standard management protocol designed for IP networks. Good for sharing information within a network. It uses UDP port 161/162 and is an application layer protocol that can monitor networks and detect faults. Its known to be easy to implement with minimal overhead, but does not scale well. https://www.geeksforgeeks.org/simple-network-management-protocol-snmp/
 * snmpwalk: an SNMP application that uses the snmp utility "GETNEXT" to collect SNMP related data from a network or device, usually used to test or troubleshoot network devices and SNMP communication. https://www.solarwinds.com/resources/it-glossary/snmp-walk
