@@ -21,7 +21,7 @@ In this lab I learned to work with Ansible, a software for IT management and aut
 
 * Conclusion
   * [Troubleshooting](#troubleshooting)
-  * [Reflection](#reflection)
+  * [Reflection](#reflection-)
 ***
 #### **Vocab**
 * Ansible: An open-source automation software for configuring systems, deploying applications, and managing configurations
