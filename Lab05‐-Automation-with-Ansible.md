@@ -15,7 +15,7 @@ In this lab I learned to work with Ansible, a software for IT management and aut
   * [Webmin Playbook Installation (ansible02)](#webmin-playbook-installation-ansible02)
   * [Apache Server Configuration (ansible01)](#apache-server-configuration)
   * [Getting Windows (mgmt01) Ready for Ansible](#getting-mgmt01-ready-for-ansible)
-  * [Getting Windows (wks01) Ready for Ansible](#getting-wks01-ready-for-ansible)
+  * [Getting Windows (wks01) Ready for Ansible]#get-wks01-ready-for-ansible)
   * [Installing Windows Software](#intalling-windows-software)
   * [View Chocolatey Installs](#view-chocolatey-installs)
 
