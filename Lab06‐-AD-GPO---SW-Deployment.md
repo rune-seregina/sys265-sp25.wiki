@@ -14,7 +14,7 @@ In this lab, I set out to create an OU and a GPO within my domain, and use this 
 
 * Conclusion
   * [Troubleshooting](#troubleshooting)
-  * [Reflection](#reflection)
+  * [Reflection](#reflection-)
 ***
 #### **Vocab**
 * OU: Organizational Unit- container objects in Active Directory that allows management of network resources (users, computers, and other objects)
