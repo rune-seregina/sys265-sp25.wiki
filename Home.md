@@ -16,3 +16,5 @@ This project-oriented course focuses on the tasks and issues involved in the adm
 [Lab04‐ Git and Linux SSH Script](https://github.com/rune-seregina/sys265-sp25/wiki/Lab04-%E2%80%90-Git-and-Linux-SSH-Script) <br></br>
 [Lab05‐ Automation with Ansible](https://github.com/rune-seregina/sys265-sp25/wiki/Lab05%E2%80%90-Automation-with-Ansible) <br></br>
 [Lab06‐ AD GPO SW Deployment](https://github.com/rune-seregina/sys265-sp25/wiki/Lab06%E2%80%90-AD-GPO---SW-Deployment) <br></br>
+* [AI with DevOps](https://github.com/rune-seregina/sys265-sp25/wiki/_-AI-with-DevOps) <br></br>
+
