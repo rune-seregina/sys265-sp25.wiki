@@ -10,7 +10,8 @@ x
   * [Accounts](#accounts)
 
 * Technical Content
-  * 
+  * [Installing a Root CA on ad01](#installing-a-root-ca-on-ad01)
+  * [Installing Subordinate CA on mgmt01](#installing-subordinate-ca-on-mgmt01
 
 * Conclusion
   * [Troubleshooting](#troubleshooting)
@@ -117,18 +118,25 @@ Windows Server 2019 Inside Out: Chapter 12: https://library.champlain.edu/record
 #### **Installing a Root CA on ad01**
 * ad01 needs root CA role
 * mgmt01 > server manager > all servers > ad01 > add roles and features > server roles > AD CS role (first one) > role is CA 
+* make sure named admin account is an Enterprise Admin
+  * Active Directory Users and Computers > Enterprise Admins > Properties > Members > Add > rune.seregina-adm
 * Configure Active Directory Certificate Services on the destination server > authenticate as administrative user > configure Certification Authority role > setup as Enterprise CA > Specify Root CA > Create New Private Key > SHA512 4096 bits > can leave CA name as is > Validity Period 7 years
   * ![image](https://github.com/user-attachments/assets/5ada30c4-a1cc-4546-b36a-67102889a148)
 * mgmt01 needs ad cs tools feature
 * server manager > all servers > mgmt01 > add roles and features > features > remote server admin tool > role admin tools > active directory certificate services tools
 * ![image](https://github.com/user-attachments/assets/fee12306-b5fb-460c-aa4c-a949637ac00d)
-
 * ado1 > certification authority > rune-ad01-rune-ca ? properties > certificate #0 > details > copy to file > DER encoded binary > name: ad01-rune-cert 
 * new share for certs:  File and Storage Services > Shares > start the New Share Wizard > SMB Share - Quick > Enter Name ("Certs")
 * move cert from Windows/system32 to \\mgmt01\certs
   * ![image](https://github.com/user-attachments/assets/01484206-52e5-4b36-84af-3275bfc154b7)
 ***
 #### **Installing Subordinate CA on mgmt01**
+* mgmt01 > server manager > all servers > amgmt01 > add roles and features > server roles > AD CS role (first one) > roles are CA and CA Enrollment Web Service > leave IIS config as is
+* Configure Active Directory Certificate Services on the destination server > CA and CA Enrollment Web Service (do one and then the other if there's an error) > Enterprise CA > Sub CA > Create New Key > SHA512 4096 bits > leave name as is > request cert from parent CA (ad01
+  * ![image](https://github.com/user-attachments/assets/3779202c-6966-4847-a95f-0cfd73b5a66e)
+* ![image](https://github.com/user-attachments/assets/a9540d23-39bd-4617-947f-6e4bfd24ad92)
+* view that this certificate was issued by ad01 by viewing it under rune-ad01-rune-ca issued certs
+  * ![image](https://github.com/user-attachments/assets/29e32e1f-774d-467a-8c1d-217e39f1be08)
 ***
 #### **Troubleshooting**
 * x
