@@ -114,14 +114,21 @@ Windows Server 2019 Inside Out: Chapter 12: https://library.champlain.edu/record
 * deployer@ansible01: password C
 * deployer@ansible02: password C
 ***
-#### **Installing a CA**
+#### **Installing a Root CA on ad01**
 * ad01 needs root CA role
 * mgmt01 > server manager > all servers > ad01 > add roles and features > server roles > AD CS role (first one) > role is CA 
 * Configure Active Directory Certificate Services on the destination server > authenticate as administrative user > configure Certification Authority role > setup as Enterprise CA > Specify Root CA > Create New Private Key > SHA512 4096 bits > can leave CA name as is > Validity Period 7 years
   * ![image](https://github.com/user-attachments/assets/5ada30c4-a1cc-4546-b36a-67102889a148)
 * mgmt01 needs ad cs tools feature
 * server manager > all servers > mgmt01 > add roles and features > features > remote server admin tool > role admin tools > active directory certificate services tools
-* ado1 > certification authority > rune-ad01-rune-ca ? properties > certificate #0 > details > copy to file > DER encoded binary > name: ad01-rune-cert > move to \\mgmt01
+* ![image](https://github.com/user-attachments/assets/fee12306-b5fb-460c-aa4c-a949637ac00d)
+
+* ado1 > certification authority > rune-ad01-rune-ca ? properties > certificate #0 > details > copy to file > DER encoded binary > name: ad01-rune-cert 
+* new share for certs:  File and Storage Services > Shares > start the New Share Wizard > SMB Share - Quick > Enter Name ("Certs")
+* move cert from Windows/system32 to \\mgmt01\certs
+  * ![image](https://github.com/user-attachments/assets/01484206-52e5-4b36-84af-3275bfc154b7)
+***
+#### **Installing Subordinate CA on mgmt01**
 ***
 #### **Troubleshooting**
 * x
