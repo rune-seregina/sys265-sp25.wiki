@@ -121,6 +121,7 @@ Windows Server 2019 Inside Out: Chapter 12: https://library.champlain.edu/record
   * ![image](https://github.com/user-attachments/assets/5ada30c4-a1cc-4546-b36a-67102889a148)
 * mgmt01 needs ad cs tools feature
 * server manager > all servers > mgmt01 > add roles and features > features > remote server admin tool > role admin tools > active directory certificate services tools
+* ado1 > certification authority > rune-ad01-rune-ca ? properties > certificate #0 > details > copy to file > DER encoded binary > name: ad01-rune-cert > move to \\mgmt01
 ***
 #### **Troubleshooting**
 * x
