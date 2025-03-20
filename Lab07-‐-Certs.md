@@ -5,6 +5,7 @@ x
 * Intro
   * [Vocab](#vocab)
   * [Resources Used](#resources-used)
+  * [Reading Notes](#reading-notes)
   * [IP Assignments](#ip-assignments)
   * [Accounts](#accounts)
 
@@ -21,7 +22,11 @@ x
 #### **Resources used:**
 * SYS255 Labs: https://docs.google.com/document/d/1fGtUcwb7131nRH1fk4nGSGXXOA4GkZb4n1snCJmlGeU/edit?tab=t.0#heading=h.2ijma45asmp2
 * SYS265 Labs: https://docs.google.com/document/d/1549pq-JNdN6JLoh6C89aoi4PEQvcrqgThyiJgsuOAIE/edit?usp=sharing
-* Perplexity AI
+* Reading: Windows Server 2019 Inside Out: Chapter 12: https://library.champlain.edu/record=b2288623
+* Reading: Mastering Windows Server 2019: Chapter 6: https://library.champlain.edu/record=b2346341
+***
+#### **Reading Notes:**
+
 ***
 #### **IP Assignments:**
 * WAN IP (synonymous with fw interface 1/em0): 10.0.17.117/24
