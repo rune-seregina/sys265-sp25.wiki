@@ -26,7 +26,64 @@ x
 * Reading: Mastering Windows Server 2019: Chapter 6: https://library.champlain.edu/record=b2346341
 ***
 #### **Reading Notes:**
-
+Windows Server 2019 Inside Out: Chapter 12: https://library.champlain.edu/record=b2288623 <br></br>
+* You can use the pkiview console (pkiview.msc) to view your current organization’s Certificate Services configuration. 
+* CAPolicy.inf file, located in %systemroot% (usually C:\Windows) folder, customize CA settings.
+<br></br>
+* Deployment Process Overview
+  * Install the CA role via the AD CS Configuration Wizard.
+  * Choose Enterprise or Standalone CA type.
+  * Choose Root or Subordinate CA.
+  * Configure cryptographic settings, CA name, and validity period.
+  * Install and configure the certificate database.
+  * For subordinate CAs, submit a request to the parent CA before activation.
+* A parent CA can revoke a child CA’s CA certificate.
+  * can’t convert a root CA to a subordinate CA
+  * can’t convert a subordinate CA to function as a root CA
+  * A subordinate CA’s certificate cannot have a longer lifetime than parent
+* An Enterprise CA is fully integrated with AD
+  * automatically trusted by domain members
+  * signs its own certificate
+  * must remain online
+  * recommended for small organizations but not the most secure option
+* Enterprise Subordinate CA
+  * requires a parent CA for its certificate
+  * issues certificates automatically to domain members
+  * publishes revocation data to Active Directory
+* Standalone Root CA
+  * not integrated with Active Directory
+  * can be deployed outside the domain (e.g., in a perimeter network)
+  * can remain offline for security
+* Standalone Subordinate CA
+  * not integrated with Active Directory
+  * requires manual approval for certificate requests
+  * used when an offline root CA is required for security
+* A Certificate Revocation List (CRL) is a list of certificates that have been issued by a Certificate Authority (CA) but are no longer considered valid
+  * Steps to revoke a certificate:
+    * locate the Certificate (Open the CA Management console)
+    * find the issued certificate by serial number
+    * revoke the Certificate (All Tasks > Revoke Certificate)
+    * specify a reason code
+    * confirm revocation
+    * update and publish CRL:
+    * revoked certificate appears in the Revoked Certificates node
+* By default, CAs issue only a subset of the pre-configured certificate templates stored in Active Directory
+* To configure a CA to issue a specific certificate template:
+  * Navigate to the Certificate Templates node under the CA in the Certification Authority console.
+  * New in the Action menu > select Certificate Template To Issue.
+  * Choose desired certificate template and click OK.
+* Certificate templates are managed in the Certificate Templates Console. 
+  * Settings:
+    * General Tab: 
+      * configure template name, display name, validity period, and Renewal Period
+    * Request Handling Tab: 
+      * defines the purpose of the certificate, (encryption, signature)
+    * Cryptography Tab: 
+      * specifies cryptographic properties, (minimum key size, cryptographic provider settings)
+    * Superseded Templates Tab: 
+      * newer templates automatically replace older ones if configured correctly.
+    * Security Tab: 
+      * configures user and group permissions for enrolling and auto-enrolling in the certificate
 ***
 #### **IP Assignments:**
 * WAN IP (synonymous with fw interface 1/em0): 10.0.17.117/24
@@ -57,6 +114,13 @@ x
 * deployer@ansible01: password C
 * deployer@ansible02: password C
 ***
+#### **Installing a CA**
+* ad01 needs root CA role
+* mgmt01 > server manager > all servers > ad01 > add roles and features > server roles > AD CS role (first one) > role is CA 
+* Configure Active Directory Certificate Services on the destination server > authenticate as administrative user > configure Certification Authority role > setup as Enterprise CA > Specify Root CA > Create New Private Key > SHA512 4096 bits > can leave CA name as is > Validity Period 7 years
+  * ![image](https://github.com/user-attachments/assets/5ada30c4-a1cc-4546-b36a-67102889a148)
+* mgmt01 needs ad cs tools feature
+* server manager > all servers > mgmt01 > add roles and features > features > remote server admin tool > role admin tools > active directory certificate services tools
 ***
 #### **Troubleshooting**
 * x
