@@ -1,5 +1,5 @@
 **Objective** <br></br>
-x
+In this lab, I created and deployed a root certificate and a sub certificate on Windows Servers using certificate templates and using GPO to  enable automatic certificate enrollment for users and computers in the domain.
 ***
 **Table of Contents**
 * Intro
@@ -11,20 +11,30 @@ x
 
 * Technical Content
   * [Installing a Root CA on ad01](#installing-a-root-ca-on-ad01)
-  * [Installing Subordinate CA on mgmt01](#installing-subordinate-ca-on-mgmt01
+  * [Installing Subordinate CA on mgmt01](#installing-subordinate-ca-on-mgmt01)
+  * [Creating Champ Lab User Template](#creating-champ-lab-user-template)
+  * [Group Policy for Auto Enrollment](##group-policy-for-auto-enrollment)
+  * [Installing Windows Admin Center](#installing-windows-admin-center)
 
 * Conclusion
   * [Troubleshooting](#troubleshooting)
   * [Reflection](#reflection-)
 ***
 #### **Vocab**
-* 
+* Root CA: a trusted entity that signs digital certificates, sits at the top of a certificate hierarchy and is the foundation of trust for all certificates issued within that hierarchy
+* Subordinate CA: a CA whose certificate is signed by another CA, typically a root CA, subordinate CAs provide a more scalable and manageable certificate infrastructure by protecting the root CA from exposure
+* Enterprise CA: a CA that is integrated with an organization's AD DS, for ease of automating certificate enrollment and management within the domain, typically use certificate templates to define the properties of the certificates they issue
+* Web of Trust: a decentralized trust model used for verifying the authenticity of public keys, individuals (or, CAs) digitally sign each other's public keys to attest to their validity
+* Cert Template: pre-defined configuration for a digital certificate, specifying its properties, such as the intended purpose, validity period, key size, and subject name format
+* Auto-enrollment: a feature that automates the process of requesting, obtaining, and installing digital certificates, users and computers can automatically receive certificates from a CA without manual intervention
+* Windows Admin Center: A web-based management tool for Windows Servers, it provides a graphical interface for managing servers, clusters, and other infrastructure components (alternative to Server Manager)
 *** 
 #### **Resources used:**
 * SYS255 Labs: https://docs.google.com/document/d/1fGtUcwb7131nRH1fk4nGSGXXOA4GkZb4n1snCJmlGeU/edit?tab=t.0#heading=h.2ijma45asmp2
 * SYS265 Labs: https://docs.google.com/document/d/1549pq-JNdN6JLoh6C89aoi4PEQvcrqgThyiJgsuOAIE/edit?usp=sharing
 * Reading: Windows Server 2019 Inside Out: Chapter 12: https://library.champlain.edu/record=b2288623
 * Reading: Mastering Windows Server 2019: Chapter 6: https://library.champlain.edu/record=b2346341
+* Perplexity AI
 ***
 #### **Reading Notes:**
 Windows Server 2019 Inside Out: Chapter 12: https://library.champlain.edu/record=b2288623 <br></br>
@@ -138,8 +148,49 @@ Windows Server 2019 Inside Out: Chapter 12: https://library.champlain.edu/record
 * view that this certificate was issued by ad01 by viewing it under rune-ad01-rune-ca issued certs
   * ![image](https://github.com/user-attachments/assets/29e32e1f-774d-467a-8c1d-217e39f1be08)
 ***
+#### **Creating Champ Lab User Template**
+* Creating a custom cert from a cert template
+* Navigate to rune-mgmt01-rune-ca (sub ca) > Certificate Templates > Manage > "User" Template > Duplicate Template 
+  * General tab > Name: Champ Lab User
+  * Extensions tab > Edit > Add > Smart Card Logon
+  * ![image](https://github.com/user-attachments/assets/59fab026-7097-4b3f-9909-47c116e1ae5c)
+  * Subject Name tab > Remove "Include email name in subject name" and uncheck "email name"
+  * Security tab > Authenticated users can read, enroll, and autoenroll
+* back on rune-mgmt01-rune-ca > Certificate Templates > New > Certificate Template to Issue > Champ Lab User
+  * ![image](https://github.com/user-attachments/assets/1ae25ca1-68ff-4f50-971f-96a9658d3965)
+***
+#### **Group Policy for Auto Enrollment**
+* Search & Open Group Policy Management Console > Forest: rune.local > Domains > rune.local > Create a GPO, and Link it Here > Name: Champ Lab Users 
+* Click Champ Lab Users > Edit > User Configuration > Policies > Windows Settings > Security Settings > Public Key Policies > Certificate Services Client- Auto Enrollment > Select Enabled and All Boxes
+  * ![image](https://github.com/user-attachments/assets/660d7850-7eb5-44d5-b0b6-583003758aee)
+* Check on wks01:
+  * gpupdate /force
+  * gpresult /r 
+  * ![image](https://github.com/user-attachments/assets/5afaeb62-887a-492f-a805-9cbb12aa04da)
+* Find the newly auto-enrolled cert by adding the Certificate Snap-in via Microsoft Management Console 
+  * Search "Run"
+  * Enter "mmc"
+  * File > Add/Remove Snap-ins
+  * Choose Certificate Store > Current user
+  * Expand the Certificates tree to view rune-ad01-rune-ca
+    * ![image](https://github.com/user-attachments/assets/1ebdd454-741b-41cd-9ea4-8736e982f4e1)
+***
+#### Installing Windows Admin Center
+* visit: https://microsoft.com/en-us/evalcenter/download-windows-admin-center
+* Express Setup, Generate a self signed cert, Disable automatic updates, Install
+* visit: https://localhost
+  * login: RUNE\rune.seregina-adm, password
+* Add > Servers > ad01-rune
+* Add > Windows PCs > wks01-rune
+* ![image](https://github.com/user-attachments/assets/67bb181f-42b2-47ec-be22-82265f23bd85)
+* Extensions
+  * Settings > Extensions > Active Directory > right click > Install
+  * Settings > Extensions > DNS > right click > Install
+  * Settings > Extensions Installed Extensions > Azure > right click > Uninstall
+  * Settings > Extensions Installed Extensions > Cluster > right click > Uninstall
+***
 #### **Troubleshooting**
-* x
+* No troubleshooting here :)
 ***
 #### **Reflection** <br></br>
-x
+Fun lab, not a huge Windows fan but nothing in this lab was super painful which was nice! Also helped my understanding of AD and GPO a good amount.
