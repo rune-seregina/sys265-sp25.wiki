@@ -18,3 +18,5 @@ This project-oriented course focuses on the tasks and issues involved in the adm
 [Lab06‐ AD GPO SW Deployment](https://github.com/rune-seregina/sys265-sp25/wiki/Lab06%E2%80%90-AD-GPO---SW-Deployment) <br></br>
 * [AI with DevOps](https://github.com/rune-seregina/sys265-sp25/wiki/_-AI-with-DevOps) <br></br>
 
+[Lab07- Certs](https://github.com/rune-seregina/sys265-sp25/wiki/Lab07-%E2%80%90-Certs)<br></br>
+[FINAL PROJECT](https://github.com/rosepheobieshea/SYS-265-Final-Project-hell-)
